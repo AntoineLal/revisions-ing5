@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions ING5 : QCM</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e2e2e0;--acc:#2f5bd3;--ok:#1f8a4c;--okb:#e6f4ec;--ko:#c0392b;--kob:#fbeaea;--warn:#a86b00}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececef;--mut:#9a9aa2;--line:#2e2e33;--acc:#7a9bff;--ok:#4cc27e;--okb:#16301f;--ko:#ff7a6b;--kob:#3a1c1a;--warn:#e0a640}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;color:var(--mut);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.meta{font-size:.82rem;color:var(--mut);margin-bottom:8px}
+.q{font-weight:600;margin:0 0 6px;white-space:pre-wrap}
+.need{font-size:.85rem;color:var(--warn);margin-bottom:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt input{margin-top:4px}
+.opt.good{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--ko);background:var(--kob)}
+.why{font-size:.88rem;color:var(--mut);margin-top:2px}
+.res{margin-top:16px;padding:12px 14px;border-radius:8px;font-weight:600}
+.res.ok{background:var(--okb);color:var(--ok)}.res.ko{background:var(--kob);color:var(--ko)}
+.expl{margin-top:12px}
+.cit{margin:6px 0 0;padding-left:18px;font-size:.9rem}
+.cit li{margin:4px 0}.cit .w{color:var(--mut);font-style:italic}
+.cit .ext{color:var(--warn)}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--ink)}
+.end{text-align:center}
+.end .big{font-size:2.4rem;font-weight:800;margin:8px 0}
+footer{margin-top:28px;color:var(--mut);font-size:.85rem}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Révisions ING5 : QCM</h1>
+<p class="sub">Chaque correction est justifiée par des citations des supports de cours (fichier et page), pour vérifier soi-même.</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="filters">
+  <select id="fsrc" aria-label="Source"></select>
+  <select id="fchap" aria-label="Chapitre"></select>
+  <label class="chk"><input type="checkbox" id="fshuf"> Mélanger</label>
+  <button class="btn" id="restart">Recommencer</button>
+</div>
+
+<div class="bar"><span id="pos"></span><span>Score : <span class="score" id="score">0 / 0</span></span></div>
+<div id="view"></div>
+
+<footer>Notation « tout ou rien » : une question n'est juste que si toutes les bonnes cases, et seulement elles, sont cochées.
+Une erreur ? Ouvrez une <em>issue</em> sur le dépôt GitHub.</footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.QCM_DATA, L = "ABCDEFGHIJ";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let subj = 0, list = [], i = 0, answered = {}, good = 0;
+
+function uniq(a){return [...new Set(a)]}
+function fillFilters(){
+  const qs = D[subj].questions;
+  $("fsrc").innerHTML = '<option value="">Toutes les sources</option>' + uniq(qs.map(q=>q.src)).map(s=>`<option>${esc(s)}</option>`).join("");
+  fillChaps();
+}
+function fillChaps(){
+  const qs = D[subj].questions.filter(q=>!$("fsrc").value || q.src===$("fsrc").value);
+  $("fchap").innerHTML = '<option value="">Tous les chapitres</option>' + uniq(qs.map(q=>q.chap)).map(s=>`<option>${esc(s)}</option>`).join("");
+}
+function start(){
+  const s = $("fsrc").value, c = $("fchap").value;
+  list = D[subj].questions.filter(q=>(!s||q.src===s)&&(!c||q.chap===c));
+  if ($("fshuf").checked){ list = list.slice(); for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]} }
+  i = 0; answered = {}; good = 0; render();
+}
+function render(){
+  $("score").textContent = `${good} / ${Object.keys(answered).length}`;
+  if (i >= list.length){ return end(); }
+  const q = list[i], a = answered[q.id], n = q.rep.length;
+  $("pos").textContent = `Question ${i+1} / ${list.length}`;
+  let h = `<div class="card"><div class="meta">${esc(q.id)} · ${esc(q.src)} · ${esc(q.chap)}</div>
+  <p class="q">${esc(q.q)}</p><div class="need">${n===1?"1 bonne réponse":n+" bonnes réponses"}</div>`;
+  q.choix.forEach((c,k)=>{
+    let cls = "";
+    if (a){ const isG = q.rep.includes(k), ch = a.sel.includes(k); cls = isG ? "good" : (ch ? "bad" : ""); }
+    h += `<label class="opt ${cls}"><input type="${n===1?"radio":"checkbox"}" name="o" value="${k}" ${a?"disabled":""} ${a&&a.sel.includes(k)?"checked":""}>
+      <div><b>${L[k]}.</b> ${esc(c)}${a && q.opts[k] ? `<div class="why">${esc(q.opts[k])}</div>` : ""}</div></label>`;
+  });
+  if (a){
+    h += `<div class="res ${a.ok?"ok":"ko"}">${a.ok?"✔ Correct":"✘ Incorrect"} : bonne(s) réponse(s) ${q.rep.map(k=>L[k]).join(", ")}</div>
+    <div class="expl"><b>Explication.</b> ${esc(q.expl)}</div>`;
+    if (q.cit.length) h += `<ul class="cit">` + q.cit.map(c=> c.ext
+      ? `<li class="ext">⚠️ ${esc(c.where)}${c.t?" : "+esc(c.t):""}</li>`
+      : `<li>« ${esc(c.t)} » <span class="w">: ${esc(c.where)}</span></li>`).join("") + `</ul>`;
+  }
+  h += `<div class="nav"><button class="btn" id="prev" ${i===0?"disabled":""}>← Précédente</button>
+    ${a ? `<button class="btn primary" id="next">${i===list.length-1?"Voir le résultat":"Suivante →"}</button>` : `<button class="btn primary" id="check">Valider</button>`}</div></div>`;
+  $("view").innerHTML = h;
+  $("prev").onclick = ()=>{ i--; render(); };
+  if (a) $("next").onclick = ()=>{ i++; render(); };
+  else $("check").onclick = ()=>{
+    const sel = [...document.querySelectorAll('input[name=o]:checked')].map(e=>+e.value);
+    if (!sel.length) return;
+    const ok = sel.length===q.rep.length && sel.every(k=>q.rep.includes(k));
+    answered[q.id] = {sel, ok}; if (ok) good++; render();
+  };
+}
+function end(){
+  const t = Object.keys(answered).length, pct = t ? Math.round(100*good/t) : 0;
+  $("pos").textContent = "Terminé";
+  const wrong = list.filter(q=>answered[q.id] && !answered[q.id].ok);
+  $("view").innerHTML = `<div class="card end"><div>Résultat</div><div class="big">${good} / ${t} (${pct} %)</div>
+    ${wrong.length?`<p>À revoir : ${wrong.map(q=>esc(q.id)).join(", ")}</p><button class="btn primary" id="redo">Refaire uniquement les erreurs</button>`:"<p>Parfait ! 🎉</p>"}
+    <button class="btn" id="again">Recommencer</button></div>`;
+  $("again").onclick = start;
+  if (wrong.length) $("redo").onclick = ()=>{ list = wrong; i = 0; answered = {}; good = 0; render(); };
+}
+function tabs(){
+  $("tabs").innerHTML = D.map((s,k)=>`<button class="${k===subj?"on":""}" data-k="${k}">${esc(s.title)} (${s.questions.length})</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ subj=+b.dataset.k; location.hash=D[subj].slug; tabs(); fillFilters(); start(); });
+}
+const h = location.hash.slice(1); const k = D.findIndex(s=>s.slug===h); if (k>=0) subj = k;
+$("fsrc").onchange = ()=>{ fillChaps(); start(); };
+$("fchap").onchange = start; $("fshuf").onchange = start; $("restart").onclick = start;
+tabs(); fillFilters(); start();
+</script>
+</body>
+</html>

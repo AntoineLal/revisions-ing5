@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.pdf
+*.pptx
+*.docx
+*.ipynb
+extracted/
+.DS_Store
+Thumbs.db
+.claude/
