@@ -4,19 +4,24 @@ Fiches de révision et QCM d'entraînement pour les partiels d'ING5 : **NLP, Gen
 
 Chaque réponse est **expliquée** et **justifiée par des citations courtes des supports de cours**, avec le fichier et la page ou la slide. Vous pouvez donc vérifier vous-même chaque correction dans vos propres PDF.
 
-## 🎯 Quiz interactif
+## 🎯 Réviser en ligne (rien à installer)
 
 👉 **https://antoinelal.github.io/revisions-ing5/**
 
-Le quiz propose :
-- un choix de la matière ;
-- des filtres par source (annale ou cours) et par chapitre ;
-- le mélange des questions ;
-- une notation « tout ou rien » ;
-- l'affichage des explications et des citations après chaque réponse ;
-- la possibilité de refaire uniquement ses erreurs.
+Pour chaque matière, deux onglets :
+- **📚 Fiches** : lecture section par section, avec une recherche par mot-clé (« LoRA », « Dijkstra »…) ;
+- **📝 QCM** : filtres par annale ou par chapitre, mélange, notation « tout ou rien », explications et citations du cours après chaque réponse, possibilité de refaire uniquement ses erreurs.
 
-Sans connexion : ouvrez `docs/index.html` dans un navigateur.
+## 🖥️ Appli Streamlit (en local)
+
+Elle propose les mêmes fiches et QCM, avec en plus un **examen blanc noté sur 20**, le **suivi de progression** (enregistré dans `progression.json`) et un mode **« Revoir mes erreurs »**.
+
+```bash
+git clone https://github.com/AntoineLal/revisions-ing5.git
+cd revisions-ing5
+pip install -r requirements.txt
+streamlit run app.py
+```
 
 ## 📚 Contenu
 

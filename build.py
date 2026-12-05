@@ -89,7 +89,9 @@ def js_data():
             qs.append(dict(id=q["id"], chap=q["chap"], src=q["src"], q=q["q"], choix=q["choix"],
                            rep=q["rep"], expl=q["expl"], opts=q.get("opts", []),
                            cit=[dict(t=t, where=where(k, p), ext=(k == "EXT")) for t, k, p in q["cit"]]))
-        data.append(dict(slug=s["slug"], title=s["title"], questions=qs))
+        f = ROOT / "matieres" / s["slug"] / "fiches.md"
+        fiches = f.read_text(encoding="utf-8") if f.exists() else ""
+        data.append(dict(slug=s["slug"], title=s["title"], fiches=fiches, questions=qs))
     return "window.QCM_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
 
 

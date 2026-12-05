@@ -9,3 +9,4 @@ extracted/
 .DS_Store
 Thumbs.db
 .claude/
+progression.json

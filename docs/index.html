@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révisions ING5 : QCM</title>
+<title>Révisions ING5 : fiches et QCM</title>
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e2e2e0;--acc:#2f5bd3;--ok:#1f8a4c;--okb:#e6f4ec;--ko:#c0392b;--kob:#fbeaea;--warn:#a86b00}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececef;--mut:#9a9aa2;--line:#2e2e33;--acc:#7a9bff;--ok:#4cc27e;--okb:#16301f;--ko:#ff7a6b;--kob:#3a1c1a;--warn:#e0a640}}
@@ -42,14 +42,40 @@ label.chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .end .big{font-size:2.4rem;font-weight:800;margin:8px 0}
 footer{margin-top:28px;color:var(--mut);font-size:.85rem}
 a{color:var(--acc)}
+.modes{display:flex;gap:0;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content}
+.modes button{border:0;background:var(--card);color:var(--ink);padding:9px 18px;cursor:pointer;font:inherit}
+.modes button.on{background:var(--ink);color:var(--bg)}
+.fiche{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 24px 20px}
+.fiche h1{font-size:1.4rem}.fiche h2{font-size:1.25rem;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.fiche h2:first-child{border-top:0}.fiche h3{font-size:1.05rem}
+.fiche table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem;display:block;overflow-x:auto}
+.fiche th,.fiche td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.fiche th{background:var(--bg)}
+.fiche blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--acc);background:var(--bg);border-radius:4px}
+.fiche code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.88em}
+.fiche pre{background:var(--bg);padding:10px;border-radius:6px;overflow-x:auto}
+.fiche li{margin:3px 0}
+.fiche mark{background:#ffe36e;color:#000;border-radius:2px}
+input[type=search]{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:220px}
 </style>
 </head>
 <body>
 <main>
-<h1>Révisions ING5 : QCM</h1>
-<p class="sub">Chaque correction est justifiée par des citations des supports de cours (fichier et page), pour vérifier soi-même.</p>
+<h1>Révisions ING5 : fiches et QCM</h1>
+<p class="sub">Fiches de révision et QCM. Chaque correction est justifiée par des citations des supports de cours (fichier et page), pour vérifier soi-même.</p>
 
 <div class="tabs" id="tabs"></div>
+<div class="modes"><button id="mFiche">📚 Fiches</button><button id="mQcm">📝 QCM</button></div>
+
+<div id="ficheZone">
+  <div class="filters">
+    <select id="fsec" aria-label="Section"></select>
+    <input type="search" id="fsearch" placeholder="🔎 Rechercher (ex. LoRA, Dijkstra…)">
+  </div>
+  <div class="fiche" id="ficheView"></div>
+</div>
+
+<div id="qcmZone">
 
 <div class="filters">
   <select id="fsrc" aria-label="Source"></select>
@@ -60,6 +86,7 @@ a{color:var(--acc)}
 
 <div class="bar"><span id="pos"></span><span>Score : <span class="score" id="score">0 / 0</span></span></div>
 <div id="view"></div>
+</div>
 
 <footer>Notation « tout ou rien » : une question n'est juste que si toutes les bonnes cases, et seulement elles, sont cochées.
 Une erreur ? Ouvrez une <em>issue</em> sur le dépôt GitHub.</footer>
@@ -130,14 +157,85 @@ function end(){
   $("again").onclick = start;
   if (wrong.length) $("redo").onclick = ()=>{ list = wrong; i = 0; answered = {}; good = 0; render(); };
 }
+// ---------- mini rendu markdown (titres, listes imbriquées, tableaux, citations, gras, code)
+function inl(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m,a,b)=>`<a href="${/^https?:/.test(b)?b:"https://github.com/AntoineLal/revisions-ing5/blob/main/matieres/"+b}">${a}</a>`);
+  return s;
+}
+function mdToHtml(src){
+  const lines = src.replace(/\r/g,"").split("\n"); let out = [], i = 0, para = [];
+  const flush = ()=>{ if (para.length){ out.push("<p>"+inl(para.join(" "))+"</p>"); para = []; } };
+  while (i < lines.length){
+    let l = lines[i];
+    if (/^```/.test(l)){ flush(); let c=[]; i++; while(i<lines.length && !/^```/.test(lines[i])) c.push(esc(lines[i++])); i++; out.push("<pre><code>"+c.join("\n")+"</code></pre>"); continue; }
+    let h = l.match(/^(#{1,4})\s+(.*)/);
+    if (h){ flush(); out.push(`<h${h[1].length}>${inl(h[2])}</h${h[1].length}>`); i++; continue; }
+    if (/^---+\s*$/.test(l)){ flush(); out.push("<hr>"); i++; continue; }
+    if (/^>\s?/.test(l)){ flush(); let c=[]; while(i<lines.length && /^>\s?/.test(lines[i])) c.push(lines[i++].replace(/^>\s?/,"")); out.push("<blockquote>"+mdToHtml(c.join("\n"))+"</blockquote>"); continue; }
+    if (/^\s*\|/.test(l) && i+1<lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      flush(); const cells = r=>r.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>inl(c.trim().replace(/\\\|/g,"|")));
+      let hd = cells(l); i += 2; let rows = [];
+      while (i<lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push("<table><thead><tr>"+hd.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>"); continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)){
+      flush(); let stack = [];
+      while (i<lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])){
+        const m = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)/), ind = m[1].length, tag = /\d/.test(m[2]) ? "ol" : "ul";
+        while (stack.length && ind < stack[stack.length-1].ind){ out.push("</li></"+stack.pop().tag+">"); }
+        if (!stack.length || ind > stack[stack.length-1].ind){ out.push("<"+tag+">"); stack.push({ind, tag}); }
+        else out.push("</li>");
+        let txt = m[3]; i++;
+        while (i<lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s+/.test(lines[i])) txt += "<br>" + lines[i++].trim();
+        out.push("<li>"+inl(txt).replace(/&lt;br&gt;/g,"<br>"));
+      }
+      while (stack.length) out.push("</li></"+stack.pop().tag+">");
+      continue;
+    }
+    if (!l.trim()){ flush(); i++; continue; }
+    para.push(l.trim()); i++;
+  }
+  flush(); return out.join("\n");
+}
+let view = "fiche";
+function sections(){
+  const parts = (D[subj].fiches||"").split(/\n(?=## )/);
+  return {head: parts[0], secs: parts.slice(1)};
+}
+function fillSections(){
+  const {secs} = sections();
+  $("fsec").innerHTML = '<option value="">Toute la fiche</option>' + secs.map((s,k)=>`<option value="${k}">${esc(s.split("\n")[0].slice(3))}</option>`).join("");
+}
+function renderFiche(){
+  const {head, secs} = sections(), q = $("fsearch").value.trim(), k = $("fsec").value;
+  let md;
+  if (q){ const hits = secs.filter(s=>s.toLowerCase().includes(q.toLowerCase())); md = hits.length ? hits.join("\n\n") : "_Aucune section ne contient ce mot._"; }
+  else md = k==="" ? head + "\n\n" + secs.join("\n\n") : secs[+k];
+  let html = mdToHtml(md);
+  if (q){ const re = new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![^<]*>)","gi"); html = html.replace(re,"<mark>$1</mark>"); }
+  $("ficheView").innerHTML = html;
+}
+function setView(v){
+  view = v; $("mFiche").className = v==="fiche"?"on":""; $("mQcm").className = v==="qcm"?"on":"";
+  $("ficheZone").style.display = v==="fiche"?"":"none"; $("qcmZone").style.display = v==="qcm"?"":"none";
+  location.hash = D[subj].slug + (v==="qcm" ? "/qcm" : "");
+}
+$("mFiche").onclick = ()=>setView("fiche"); $("mQcm").onclick = ()=>setView("qcm");
+$("fsec").onchange = ()=>{ $("fsearch").value=""; renderFiche(); window.scrollTo(0,0); };
+$("fsearch").oninput = renderFiche;
+
 function tabs(){
   $("tabs").innerHTML = D.map((s,k)=>`<button class="${k===subj?"on":""}" data-k="${k}">${esc(s.title)} (${s.questions.length})</button>`).join("");
-  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ subj=+b.dataset.k; location.hash=D[subj].slug; tabs(); fillFilters(); start(); });
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ subj=+b.dataset.k; tabs(); fillFilters(); start(); fillSections(); renderFiche(); setView(view); });
 }
-const h = location.hash.slice(1); const k = D.findIndex(s=>s.slug===h); if (k>=0) subj = k;
+const hp = location.hash.slice(1).split("/"); const k = D.findIndex(s=>s.slug===hp[0]); if (k>=0) subj = k; if (hp[1]==="qcm") view = "qcm";
 $("fsrc").onchange = ()=>{ fillChaps(); start(); };
 $("fchap").onchange = start; $("fshuf").onchange = start; $("restart").onclick = start;
-tabs(); fillFilters(); start();
+tabs(); fillFilters(); start(); fillSections(); renderFiche(); setView(view);
 </script>
 </body>
 </html>
