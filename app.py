@@ -10,6 +10,11 @@ import streamlit as st
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE / "src"))
+# Streamlit garde les modules importés en mémoire d'une exécution à l'autre : on oublie ceux de
+# src/ pour relire les questions à chaque fois (sinon une modif de src/ n'apparaît qu'au redémarrage).
+for _name, _mod in list(sys.modules.items()):
+    if Path(getattr(_mod, "__file__", None) or "").resolve().parent == BASE / "src":
+        del sys.modules[_name]
 from sources import SOURCES  # noqa: E402
 from subjects import SUBJECTS  # noqa: E402
 
