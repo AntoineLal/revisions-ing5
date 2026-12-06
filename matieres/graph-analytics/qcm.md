@@ -38,26 +38,26 @@
 
 **GRAPH-DS24-03** (1 bonne réponse) : Dans un graphe connexe, il existe :
 
-- A. Au moins un cycle.
-- B. Un chemin entre chaque paire de sommets.
-- C. Aucun chemin entre certains sommets.
-- D. Un sommet sans arête.
+- A. Au moins un cycle passant par chaque sommet.
+- B. Au moins un sommet relié à tous les autres.
+- C. Une chaîne entre chaque paire de sommets.
+- D. Une arête entre chaque paire de sommets.
 
 
 **GRAPH-DS24-06** (1 bonne réponse) : Dans un graphe non orienté, si le graphe est connexe, cela signifie que :
 
-- A. Tous les sommets sont reliés par des arêtes dans les deux sens.
-- B. Il existe un chemin entre chaque paire de sommets, mais pas nécessairement directement.
-- C. Le graphe contient au moins un cycle.
-- D. Le graphe a exactement une arête par sommet.
+- A. Chaque sommet est relié directement à tous les autres par une arête.
+- B. Il contient au moins un cycle qui passe par tous les sommets.
+- C. Chaque sommet a au moins deux voisins, donc aucun n'est isolé.
+- D. Il existe une chaîne entre chaque paire de sommets, directe ou non.
 
 
 **GRAPH-DS24-15** (1 bonne réponse) : Dans le contexte de la robustesse, que signifie la connectivité d'un graphe ?
 
-- A. La capacité à relier tous les nœuds du graphe avec le minimum d'arêtes.
-- B. La capacité du graphe à rester connecté malgré la suppression d'une partie de ses éléments.
-- C. Le nombre d'arêtes dans le graphe.
-- D. Le temps nécessaire pour trouver le chemin le plus court entre deux nœuds.
+- A. Le nombre minimal d'arêtes nécessaires pour relier tous les nœuds.
+- B. Le fait que le graphe soit connexe ou non, sans autre nuance.
+- C. Le nombre moyen de voisins directs de chaque nœud du graphe.
+- D. La capacité du graphe à rester connecté malgré des suppressions.
 
 
 ### Représentations
@@ -76,34 +76,34 @@
 
 **GRAPH-DS24-07** (1 bonne réponse) : Qu'est-ce que l'analyse de chemins dans les graphes ?
 
-- A. Mesure de la connectivité
-- B. Exploration des relations séquentielles.
-- C. Analyse de la centralité.
-- D. Identification des clusters.
+- A. Mesure de la connectivité du graphe.
+- B. Identification des clusters de nœuds.
+- C. Exploration des relations séquentielles.
+- D. Analyse de la centralité des nœuds.
 
 
 **GRAPH-DS24-08** (1 bonne réponse) : L'analyse de chemins dans les graphes est utilisée pour :
 
-- A. Déterminer la centralité d'un nœud en fonction de ses connexions directes.
-- B. Identifier des sous-ensembles de nœuds fortement interconnectés dans un graphe.
-- C. Trouver la séquence optimale de nœuds reliant un point de départ à un point d'arrivée, en minimisant certains critères comme la distance ou le coût.
-- D. Analyser le nombre de cycles dans un graphe.
+- A. Trouver la suite de nœuds optimale entre un départ et une arrivée.
+- B. Déterminer l'importance d'un nœud d'après ses connexions directes.
+- C. Identifier des groupes de nœuds fortement interconnectés.
+- D. Mesurer la résistance du réseau à la suppression de nœuds.
 
 
 **GRAPH-DS24-09** (1 bonne réponse) : L'algorithme de Dijkstra fonctionne en :
 
-- A. Envisageant tous les chemins possibles et sélectionnant celui avec le poids total minimum.
-- B. Assurant que tous les nœuds sont visités dans un ordre aléatoire.
-- C. Partant d'un nœud source, en explorant les voisins du nœud à chaque étape, jusqu'à ce que tous les nœuds aient été visités.
-- D. Utilisant une méthode récursive pour déterminer le chemin le plus court.
+- A. Envisageant tous les chemins possibles et gardant celui de poids minimal.
+- B. Relâchant tous les arcs du graphe |S|−1 fois, dans n'importe quel ordre.
+- C. Partant de la source et traitant à chaque étape le sommet non traité le plus proche.
+- D. Explorant les sommets niveau par niveau, sans tenir compte des poids.
 
 
 **GRAPH-DS24-11** (1 bonne réponse) : Dans l'algorithme de Dijkstra, quel est le rôle de la « table des distances » ?
 
-- A. Indiquer les poids des arêtes du graphe.
-- B. Contenir la distance la plus courte connue entre le sommet de départ et chaque sommet du graphe.
-- C. Connaître la structure du graphe.
-- D. Identifier les sommets déjà visités.
+- A. Garder la plus courte distance connue depuis la source pour chaque sommet.
+- B. Stocker le poids de chaque arête du graphe, lu une fois au départ.
+- C. Mémoriser l'ordre dans lequel les sommets ont été traités.
+- D. Indiquer pour chaque sommet son prédécesseur sur le meilleur chemin.
 
 
 **GRAPH-DS24-12** (1 bonne réponse) : Quand l'algorithme de Dijkstra s'arrête-t-il ?
@@ -116,10 +116,10 @@
 
 **GRAPH-DS24-13** (1 bonne réponse) : L'algorithme de Dijkstra ne peut être utilisé que pour des graphes avec :
 
-- A. Des arêtes ayant des poids négatifs.
-- B. Des graphes orientés uniquement.
-- C. Des graphes pondérés avec des arêtes ayant des poids non négatifs.
-- D. Des graphes non pondérés.
+- A. Des arêtes de poids quelconques, même négatifs.
+- B. Des graphes orientés uniquement, sans cycle.
+- C. Des graphes non pondérés, où chaque arête vaut 1.
+- D. Des poids positifs ou nuls sur les arêtes.
 
 
 ### Graphes valués & probabilistes
@@ -127,10 +127,10 @@
 
 **GRAPH-DS24-10** (1 bonne réponse) : Un graphe probabiliste est un graphe où :
 
-- A. Les sommets sont choisis aléatoirement.
-- B. Les arêtes sont présentes avec une probabilité déterminée par une fonction de distribution.
-- C. Les arêtes sont toutes équidistantes les unes des autres.
-- D. Chaque sommet est connecté à tous les autres sommets.
+- A. Les sommets sont tirés au hasard parmi un ensemble de sommets possibles.
+- B. Les arêtes ont toutes le même poids, égal à 1 divisé par leur nombre.
+- C. Chaque sommet est relié à tous les autres sommets du graphe.
+- D. Les arêtes sont associées à des probabilités de transition.
 
 
 ### Robustesse, résilience & flots
@@ -138,25 +138,25 @@
 
 **GRAPH-DS24-14** (1 bonne réponse) : Quel est l'impact d'une suppression de nœuds ou d'arêtes sur la robustesse d'un graphe ?
 
-- A. Le graphe devient toujours déconnecté.
-- B. Le graphe peut rester connecté ou perdre de la connectivité, selon sa robustesse.
-- C. Le graphe conserve toujours sa connectivité quelle que soit la suppression.
-- D. La suppression de nœuds ou d'arêtes n'a aucun effet sur la robustesse.
+- A. Le graphe devient toujours déconnecté dès la première suppression.
+- B. Il peut rester connecté ou perdre de la connectivité, selon sa robustesse.
+- C. Le graphe conserve toujours sa connectivité s'il possède un cycle.
+- D. Seule la suppression de nœuds a un effet, pas celle d'arêtes.
 
 
 **GRAPH-DS24-16** (1 bonne réponse) : La résilience des nœuds d'un réseau fait référence à :
 
-- A. La capacité des nœuds à supporter un grand nombre d'arêtes.
-- B. La capacité du réseau à maintenir la connectivité même après la suppression de certains nœuds.
-- C. La vitesse de traitement des informations entre les nœuds.
+- A. Le maintien de la connectivité quand des nœuds sont supprimés.
+- B. La capacité du réseau à rester connecté quand on retire des arêtes.
+- C. La capacité d'un nœud à supporter un grand nombre d'arêtes.
 
 
 **GRAPH-DS24-17** (1 bonne réponse) : Quel est le principal avantage du théorème Max-Flow Min-Cut en pratique ?
 
-- A. Il permet de trouver le plus court chemin dans un graphe.
-- B. Il aide à déterminer la capacité maximale de flux à travers un réseau, ce qui est essentiel pour la gestion des ressources dans les réseaux de transport ou de communication.
-- C. Il permet de calculer le degré de chaque nœud dans un réseau.
-- D. Il aide à minimiser le nombre de nœuds dans un graphe.
+- A. Trouver le plus court chemin entre une source et un puits.
+- B. Déterminer le flux maximal qu'un réseau peut acheminer.
+- C. Calculer le degré de chaque nœud à partir des capacités.
+- D. Minimiser le nombre de nœuds pour relier la source au puits.
 
 
 **GRAPH-DS24-18** (1 bonne réponse) : Le théorème Max-Flow Min-Cut peut être appliqué dans quel domaine ?
@@ -172,18 +172,18 @@
 
 **GRAPH-DS24-19** (1 bonne réponse) : Un nœud ayant une haute centralité de degré est :
 
-- A. Peu connecté et donc peu important dans le réseau.
-- B. Très central, avec de nombreux liens directs avec d'autres nœuds.
-- C. Un nœud qui ne joue aucun rôle dans les chemins les plus courts.
-- D. Un nœud situé à l'extrémité du réseau.
+- A. Un nœud situé sur beaucoup de plus courts chemins entre d'autres nœuds.
+- B. Un nœud proche, en moyenne, de tous les autres nœuds du réseau.
+- C. Un nœud avec de nombreux liens directs vers d'autres nœuds.
+- D. Un nœud relié à des nœuds eux-mêmes très bien connectés.
 
 
 **GRAPH-DS24-20** (1 bonne réponse) : La centralité de betweenness mesure :
 
-- A. La quantité de flux entre les nœuds du réseau.
-- B. Combien de fois un nœud apparaît sur le chemin le plus court entre deux autres nœuds.
-- C. Le nombre total de nœuds dans un réseau.
-- D. La proximité d'un nœud par rapport à tous les autres nœuds.
+- A. La quantité de flux qui transite entre deux nœuds voisins.
+- B. La distance moyenne entre un nœud et tous les autres nœuds.
+- C. Le nombre de liens directs d'un nœud, divisé par n − 1.
+- D. Combien de fois un nœud est sur le plus court chemin entre deux autres.
 
 
 ## DS déc. 2025
@@ -194,10 +194,10 @@
 
 **GRAPH-DS25-01** (1 bonne réponse) : Dans un graphe orienté, le degré d'un nœud est :
 
-- A. Toujours égal à sa centralité de degré
-- B. La somme de son in-degree et son out-degree
-- C. Son nombre de voisins distincts
-- D. Le nombre d'arêtes du graphe
+- A. La somme de son degré entrant et de son degré sortant
+- B. Son degré sortant, c'est-à-dire le nombre d'arcs qui en partent
+- C. Son nombre de voisins distincts, quelle que soit l'orientation
+- D. Le maximum entre son degré entrant et son degré sortant
 
 
 **GRAPH-DS25-04** (1 bonne réponse) : Un arbre est :
@@ -210,10 +210,10 @@
 
 **GRAPH-DS25-16** (1 bonne réponse) : Dans un graphe orienté, un cycle simple est :
 
-- A. Un cycle où chaque arête est parcourue deux fois
-- B. Un cycle où aucun sommet n'est répété sauf le premier/dernier
-- C. Un cycle contenant exactement trois nœuds
-- D. Un cycle où les arêtes n'ont pas de poids
+- A. Un cycle où chaque arc est parcouru exactement deux fois
+- B. Un cycle sans sommet répété, sauf le premier/dernier
+- C. Un cycle qui passe une fois par chaque sommet du graphe
+- D. Un cycle qui contient exactement trois sommets distincts
 
 
 ### Graphes valués & probabilistes
@@ -222,9 +222,9 @@
 **GRAPH-DS25-02** (1 bonne réponse) : Lequel des éléments suivants représente un graphe pondéré ?
 
 - A. Un graphe dont toutes les arêtes ont le même poids
-- B. Un graphe dont les arêtes sont étiquetées avec une valeur numérique
-- C. Un graphe sans cycles
-- D. Un graphe contenant uniquement des arêtes orientées
+- B. Un graphe dont les sommets sont numérotés de 1 à n
+- C. Un graphe dont chaque arête porte une valeur numérique
+- D. Un graphe orienté dont chaque arc a un sens unique
 
 
 ### Ordonnancement (MPM / chemin critique)
@@ -257,9 +257,9 @@
 **GRAPH-DS25-11** (1 bonne réponse) : La marge libre d'une tâche correspond :
 
 - A. Au retard possible sans retarder la date de fin du projet
-- B. Au retard possible sans modifier la durée du chemin critique
-- C. Au retard possible sans retarder la date au plus tôt de la tâche suivante
-- D. Au retard possible tout en gardant la même marge totale
+- B. Au retard possible sans allonger la durée totale du chemin critique
+- C. À la marge totale de la tâche, diminuée de sa propre durée
+- D. Au retard possible sans retarder le début au plus tôt des successeurs
 
 
 ### Centralités
@@ -308,18 +308,18 @@
 
 **GRAPH-DS25-15** (1 bonne réponse) : Un « bridge » (arête critique) est :
 
-- A. Une arête dont la suppression crée un cycle
-- B. Une arête qui relie deux communautés
-- C. Une arête reliant deux nœuds fortement connectés
-- D. Une arête dont la suppression augmente le nombre de composantes connexes
+- A. Une arête dont la suppression crée un cycle dans le graphe
+- B. Une arête dont la suppression augmente le nombre de composantes
+- C. Une arête qui relie deux communautés distinctes du graphe
+- D. Une arête dont les deux extrémités sont des points d'articulation
 
 
 **GRAPH-DS25-20** (1 bonne réponse) : Une composante fortement connexe dans un graphe orienté est :
 
-- A. Un sous-graphe où l'on peut aller d'un nœud à un autre dans les deux sens
-- B. Un sous-graphe contenant des cycles
-- C. Un ensemble où tous les nœuds ont un in-degree > 2
-- D. Un ensemble dont toutes les arêtes ont le même poids
+- A. Un sous-graphe qui contient au moins un circuit orienté
+- B. Un sous-graphe où tout nœud atteint tout autre, dans les deux sens
+- C. Un sous-graphe connexe quand on ignore le sens des arcs
+- D. Un sous-graphe où tous les nœuds ont un degré entrant ≥ 1
 
 
 ### Analyse spectrale
@@ -338,10 +338,10 @@
 
 **GRAPH-DS25-19** (1 bonne réponse) : Lequel de ces éléments indique une vulnérabilité structurelle dans un graphe ?
 
-- A. Une forte densité
-- B. Un point d'articulation
-- C. Un degré moyen élevé
-- D. Une connectivité forte
+- A. Une forte densité de liens
+- B. Un degré moyen très élevé
+- C. Une connectivité en arêtes de 3
+- D. Un point d'articulation
 
 
 ## Cours
@@ -353,39 +353,39 @@
 **GRAPH-C01** (1 bonne réponse) : Un graphe non orienté possède 7 arêtes. Que vaut la somme des degrés de ses sommets ?
 
 - A. 7
-- B. 14
-- C. 21
-- D. Impossible à savoir sans le nombre de sommets
+- B. 21
+- C. Impossible à savoir sans le nombre de sommets
+- D. 14
 
 
 **GRAPH-C02** (1 bonne réponse) : Peut-on construire un graphe dont les degrés des sommets sont 3, 3, 2, 1 ?
 
-- A. Oui, n'importe quelle suite de degrés est réalisable
-- B. Non, car il y aurait 3 sommets de degré impair
-- C. Oui, car la somme des degrés vaut 9
-- D. Non, car un graphe ne peut pas avoir deux sommets de même degré
+- A. Non, car il y aurait 3 sommets de degré impair
+- B. Oui, car on peut relier le premier sommet aux trois autres
+- C. Oui, à condition d'autoriser une boucle sur un sommet
+- D. Non, car deux sommets ne peuvent pas avoir le même degré
 
 
 **GRAPH-C03** (1 bonne réponse) : Dans un graphe orienté, un sommet dont le degré sortant est nul est appelé :
 
 - A. Une source
-- B. Un puits
-- C. Un point d'articulation
-- D. Une boucle
+- B. Un point d'articulation
+- C. Un puits
+- D. Une feuille
 
 
 **GRAPH-C04** (1 bonne réponse) : Une chaîne qui passe une et une seule fois par TOUTES LES ARÊTES d'un graphe est dite :
 
 - A. Hamiltonienne
-- B. Eulérienne
-- C. Élémentaire
-- D. Critique
+- B. Élémentaire
+- C. Simple
+- D. Eulérienne
 
 
 **GRAPH-C05** (1 bonne réponse) : Une chaîne dans laquelle chaque ARÊTE apparaît au plus une fois est dite :
 
-- A. Élémentaire
-- B. Simple
+- A. Simple
+- B. Élémentaire
 - C. Fermée
 - D. Eulérienne
 
@@ -395,18 +395,18 @@
 
 **GRAPH-C06** (1 bonne réponse) : Pour un graphe ORIENTÉ, la matrice d'adjacence :
 
-- A. Est toujours symétrique
+- A. Est toujours symétrique, comme pour un graphe non orienté
 - B. N'est en général pas symétrique
-- C. Contient des 1 partout sur la diagonale
-- D. Contient la distance minimale entre chaque paire de sommets
+- C. Est symétrique si et seulement si le graphe est sans boucle
+- D. A une diagonale remplie de 1, un par sommet
 
 
 **GRAPH-C07** (1 bonne réponse) : Si M est la matrice d'adjacence d'un graphe, que représente le coefficient (i, j) de M³ ?
 
-- A. La distance entre i et j
-- B. Le nombre de chemins de longueur 3 entre i et j
-- C. Le nombre de cycles passant par i
-- D. Le degré de i à la puissance 3
+- A. La longueur du plus court chemin entre i et j, si elle vaut 3
+- B. Le nombre de chemins élémentaires de longueur ≤ 3 entre i et j
+- C. Le nombre de chemins de longueur 3 entre i et j
+- D. Le nombre de cycles de longueur 3 passant par i et j
 
 
 ### Graphes valués & probabilistes
@@ -415,17 +415,17 @@
 **GRAPH-C08** (1 bonne réponse) : Dans la matrice de transition d'un graphe probabiliste, quelle propriété est toujours vérifiée ?
 
 - A. Elle est symétrique
-- B. La somme de chaque ligne vaut 1
-- C. Sa diagonale est nulle
-- D. La somme de chaque colonne vaut 0
+- B. Sa diagonale est nulle
+- C. La somme de chaque colonne vaut 1
+- D. La somme de chaque ligne vaut 1
 
 
 **GRAPH-C09** (1 bonne réponse) : Comment obtient-on la répartition d'un graphe probabiliste après n périodes ?
 
-- A. En additionnant n fois la matrice de transition
-- B. En élevant la matrice de transition à la puissance n
-- C. En inversant la matrice de transition
-- D. En appliquant Dijkstra n fois
+- A. En élevant la matrice de transition à la puissance n
+- B. En multipliant n fois l'état initial par la transposée de la matrice
+- C. En additionnant n fois la matrice de transition à l'état initial
+- D. En inversant la matrice de transition puis en l'élevant au carré
 
 
 ### Analyse de trajectoire & plus courts chemins
@@ -434,57 +434,57 @@
 **GRAPH-C10** (1 bonne réponse) : Dans l'exemple du cours (Dijkstra depuis M), quel est le plus court trajet de M à S et sa durée ?
 
 - A. M → N → S, 12 minutes
-- B. M → N → L → S, 11 minutes
-- C. M → E → S, 20 minutes
-- D. M → L → S, 12 minutes
+- B. M → L → S, 12 minutes
+- C. M → N → L → S, 11 minutes
+- D. M → N → L → S, 10 minutes
 
 
 **GRAPH-C11** (1 bonne réponse) : Quelle caractéristique distingue Bellman-Ford de Dijkstra ?
 
-- A. Bellman-Ford est plus rapide
+- A. Bellman-Ford est plus rapide, car il évite d'utiliser une file de priorité
 - B. Bellman-Ford accepte des poids négatifs et détecte les circuits absorbants
-- C. Bellman-Ford ne fonctionne que sur des graphes non orientés
-- D. Bellman-Ford ne calcule qu'un seul plus court chemin
+- C. Bellman-Ford trouve les chemins en ignorant les poids, comme un BFS
+- D. Bellman-Ford ne calcule le plus court chemin que vers un seul sommet cible
 
 
 **GRAPH-C12** (1 bonne réponse) : Quelle est la complexité classique de Bellman-Ford (V sommets, E arêtes) ?
 
 - A. O((V+E) log V)
-- B. O(V × E)
-- C. O(log V)
-- D. O(V!)
+- B. O(V + E)
+- C. O(V × E)
+- D. O(V²)
 
 
 **GRAPH-C13** (1 bonne réponse) : Dans A*, la fonction d'évaluation est f(n) = g(n) + h(n). Que représente h(n) ?
 
-- A. Le coût réel depuis le départ jusqu'à n
+- A. Le coût réel parcouru depuis le départ jusqu'à n
 - B. Une estimation du coût restant entre n et l'objectif
-- C. Le degré du sommet n
-- D. Le nombre de sommets déjà visités
+- C. Le coût total estimé d'un chemin passant par n
+- D. La pénalité appliquée aux nœuds déjà visités
 
 
 **GRAPH-C14** (1 bonne réponse) : Dans quel contexte l'algorithme A* est-il particulièrement adapté ?
 
-- A. Les graphes à poids négatifs
-- B. Les graphes spatiaux (réseaux routiers) avec une heuristique comme la distance à vol d'oiseau
-- C. La détection de communautés
-- D. Le calcul du flot maximal
+- A. Les graphes avec des arcs de poids négatif
+- B. Les graphes spatiaux, avec une heuristique de distance
+- C. Les graphes sans poids, où tous les arcs se valent
+- D. Les graphes denses où il faut toutes les paires de chemins
 
 
 **GRAPH-C15** (1 bonne réponse) : Pour augmenter la fiabilité d'un réseau, on cherche plusieurs chemins redondants entre deux points. Quels algorithmes utilise-t-on ?
 
-- A. Louvain et la modularité
-- B. K-shortest paths et chemins disjoints
-- C. BFS uniquement
-- D. Le calcul du laplacien
+- A. Dijkstra relancé en doublant le poids des arêtes
+- B. Louvain, pour regrouper les chemins en communautés
+- C. Bellman-Ford, pour détecter les circuits absorbants
+- D. K-shortest paths et chemins disjoints
 
 
 **GRAPH-C16** (1 bonne réponse) : Interdire le passage par une route fermée lors d'une recherche de chemin est un exemple de :
 
 - A. Contrainte d'inclusion
-- B. Contrainte d'exclusion
-- C. Centralité de proximité
-- D. Résilience des bords
+- B. Contrainte de capacité
+- C. Contrainte d'exclusion
+- D. Contrainte de résilience
 
 
 ### Connexité & connectivité
@@ -492,26 +492,26 @@
 
 **GRAPH-C17** (1 bonne réponse) : Il faut supprimer au minimum 2 arêtes pour déconnecter un graphe connexe. Que peut-on dire ?
 
-- A. Sa connexité vaut 2
-- B. Sa connectivité (en arêtes) vaut 2
+- A. Sa connectivité (en arêtes) vaut 2
+- B. Sa connexité vaut 2
 - C. Il possède 2 composantes connexes
-- D. Il possède 2 points d'articulation
+- D. Il possède 2 ponts
 
 
 **GRAPH-C18** (1 bonne réponse) : Le graphe des composantes fortement connexes d'un graphe orienté (chaque CFC contractée en un sommet) est toujours :
 
 - A. Complet
-- B. Acyclique
+- B. Fortement connexe
 - C. Non orienté
-- D. Fortement connexe
+- D. Acyclique
 
 
 **GRAPH-C19** (1 bonne réponse) : Quels algorithmes d'exploration permettent de déterminer si un graphe est connexe et d'identifier ses composantes ?
 
 - A. Dijkstra et A*
-- B. DFS et BFS
-- C. Louvain et Katz
-- D. Bellman-Ford et MPM
+- B. Louvain et Katz
+- C. DFS et BFS
+- D. Bellman-Ford et Floyd
 
 
 ### Robustesse, résilience & flots
@@ -519,18 +519,18 @@
 
 **GRAPH-C20** (1 bonne réponse) : Quelle est la différence entre robustesse et résilience d'un réseau ?
 
-- A. Aucune, ce sont des synonymes
-- B. La robustesse est la capacité à résister à une perturbation ; la résilience inclut en plus la capacité à retrouver son fonctionnement après
-- C. La robustesse concerne les arêtes, la résilience concerne les nœuds
-- D. La résilience se mesure avec la modularité
+- A. La robustesse concerne les arêtes, la résilience concerne les nœuds
+- B. La résilience inclut en plus la capacité à retrouver son fonctionnement
+- C. La robustesse est mesurée après la panne, la résilience avant
+- D. Ce sont des synonymes, employés selon le domaine d'application
 
 
 **GRAPH-C21** (1 bonne réponse) : Un attaquant veut fragmenter un réseau en supprimant un seul nœud. Quelle cible est la plus efficace selon le cours ?
 
-- A. Un nœud de degré 1 en périphérie
-- B. Un nœud fortement connecté, ayant beaucoup de liens vers d'autres nœuds
-- C. Un nœud choisi au hasard
-- D. Le nœud ayant le plus petit identifiant
+- A. Un nœud de degré 1 situé en périphérie du réseau
+- B. Un nœud choisi au hasard, pour ne pas être détecté
+- C. Un nœud ayant beaucoup de liens vers d'autres nœuds
+- D. Le nœud le plus éloigné du centre du réseau
 
 
 ### Centralités
@@ -539,9 +539,9 @@
 **GRAPH-C22** (1 bonne réponse) : Quelle centralité attribue un score élevé à un nœud parce qu'il est connecté à des nœuds eux-mêmes importants ?
 
 - A. Centralité de degré
-- B. Centralité du vecteur propre
+- B. Centralité d'intermédiarité
 - C. Centralité de proximité
-- D. Densité
+- D. Centralité du vecteur propre
 
 
 ### Communautés
@@ -550,49 +550,49 @@
 **GRAPH-C23** (1 bonne réponse) : Une communauté de 4 nœuds contient 5 arêtes internes (graphe non orienté). Quelle est sa densité ?
 
 - A. 5/16 ≈ 0,31
-- B. 10/12 ≈ 0,83
-- C. 5/12 ≈ 0,42
+- B. 5/12 ≈ 0,42
+- C. 10/12 ≈ 0,83
 - D. 1
 
 
 **GRAPH-C24** (1 bonne réponse) : Groupe A : 3 nœuds, groupe B : 4 nœuds, 2 liens entre les deux groupes. Quelle est la densité inter-communautés ?
 
-- A. 2/7 ≈ 0,29
-- B. 2/12 ≈ 0,167
+- A. 2/12 ≈ 0,167
+- B. 2/7 ≈ 0,29
 - C. 2/21 ≈ 0,095
-- D. 12/2 = 6
+- D. 4/12 ≈ 0,33
 
 
 **GRAPH-C25** (1 bonne réponse) : Quelle notion correspond à « un sous-graphe maximal dans lequel chaque nœud a au moins k voisins dans ce sous-graphe » ?
 
-- A. k-clique
+- A. k-core
 - B. k-clan
-- C. k-core
+- C. k-clique
 - D. Quasi-clique
 
 
 **GRAPH-C26** (1 bonne réponse) : Quelle est la différence entre un k-clique et un k-clan ?
 
-- A. Aucune
-- B. Dans un k-clan, les chemins de longueur ≤ k doivent passer À L'INTÉRIEUR du sous-graphe ; dans un k-clique, ils peuvent passer par le reste du graphe
-- C. Un k-clan exige que chaque nœud ait k voisins
-- D. Un k-clique a toujours une densité de 1
+- A. Un k-clan exige que chaque nœud ait au moins k voisins dans le groupe
+- B. Un k-clique a toujours une densité de 1, contrairement au k-clan
+- C. Un k-clan exige des chemins courts À L'INTÉRIEUR du sous-graphe
+- D. Un k-clique se définit par la distance, un k-clan par la densité
 
 
 **GRAPH-C27** (1 bonne réponse) : Que mesure la modularité Q d'une partition ?
 
-- A. Le nombre de communautés
-- B. Si les liens sont plus concentrés à l'intérieur des communautés que ce qu'on attendrait au hasard
-- C. La distance moyenne entre les nœuds
-- D. La taille de la plus grande clique
+- A. Si les liens sont plus concentrés dans les communautés qu'au hasard
+- B. La part des nœuds qui appartiennent à une communauté non triviale
+- C. Le rapport entre la taille de la plus grande et de la plus petite communauté
+- D. La densité moyenne des communautés, pondérée par leur taille
 
 
 **GRAPH-C28** (1 bonne réponse) : Quelles sont les deux phases que l'algorithme de Louvain répète ?
 
-- A. Tri topologique puis relâchement
-- B. Optimisation locale de la modularité puis agrégation des communautés en super-nœuds
-- C. Calcul des valeurs propres puis seuillage
-- D. BFS puis DFS
+- A. Calcul des valeurs propres du laplacien, puis seuillage
+- B. Suppression des arêtes les plus intermédiaires, puis recalcul
+- C. Optimisation locale de la modularité, puis agrégation
+- D. Fusion des deux plus proches communautés, puis mise à jour
 
 
 ### Évolution temporelle
@@ -601,9 +601,9 @@
 **GRAPH-C29** (1 bonne réponse) : C(t) = {A, B, C, D} et C(t+1) = {A, B, C, E}. Quelle est l'autocorrélation (indice de Jaccard) ?
 
 - A. 3/4 = 0,75
-- B. 3/5 = 0,60
+- B. 4/5 = 0,80
 - C. 1/5 = 0,20
-- D. 4/5 = 0,80
+- D. 3/5 = 0,60
 
 
 **GRAPH-C30** (1 bonne réponse) : Semaine 2 : {A, B, C, E} ; semaine 3 : {A, C, E, F}. Quelle est l'autocorrélation entre les semaines 2 et 3 ?
@@ -617,9 +617,9 @@
 **GRAPH-C31** (1 bonne réponse) : Deux communautés distinctes à l'instant t n'en forment plus qu'une à t+1. Comment s'appelle cet événement ?
 
 - A. Croissance
-- B. Fusion
-- C. Division
-- D. Naissance
+- B. Division
+- C. Contraction
+- D. Fusion
 
 
 ### Analyse spectrale
@@ -627,8 +627,8 @@
 
 **GRAPH-C32** (1 bonne réponse) : Sur quoi s'appuie la distribution spectrale pondérée d'un graphe ?
 
-- A. Sur les degrés uniquement
-- B. Sur les valeurs propres de la matrice laplacienne (ou d'adjacence) pondérée
-- C. Sur le nombre de cliques
-- D. Sur l'algorithme de Dijkstra
+- A. Sur la distribution des degrés pondérés de chaque nœud
+- B. Sur les valeurs propres du laplacien pondéré
+- C. Sur la distribution des poids des plus courts chemins
+- D. Sur les vecteurs de centralité de Katz
 

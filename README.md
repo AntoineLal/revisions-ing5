@@ -36,7 +36,7 @@ streamlit run app.py
 **Total : 257 questions, 334 citations vérifiées automatiquement contre les supports.**
 <!-- END TABLE -->
 
-**« Annales »** désigne les questions reprises des DS des années précédentes, réécrites et corrigées :
+**« Annales »** désigne les questions reprises des DS des années précédentes, réécrites et corrigées (les DS NLP et Gen IA, en anglais à l'origine, sont traduits en français) :
 - NLP : DS des initiaux 2026 ;
 - Gen IA : DS des initiaux 2026 ;
 - Graph Analytics : DS 2024 et DS déc. 2025.

@@ -59,29 +59,29 @@ Quelle est la différence principale entre une chaîne et un chemin dans un grap
 ### Connexité & connectivité
 
 
-#### GRAPH-DS24-03 : réponse **B**
+#### GRAPH-DS24-03 : réponse **C**
 
 Dans un graphe connexe, il existe :
 
-- ❌ **A.** Au moins un cycle. (Faux : un arbre est connexe et acyclique.)
-- ✅ **B.** Un chemin entre chaque paire de sommets. (Vrai.)
-- ❌ **C.** Aucun chemin entre certains sommets. (Faux : c'est la définition de non connexe.)
-- ❌ **D.** Un sommet sans arête. (Faux : un sommet isolé rend le graphe non connexe (sauf graphe à 1 sommet).)
+- ❌ **A.** Au moins un cycle passant par chaque sommet. (Faux : un arbre est connexe et acyclique.)
+- ❌ **B.** Au moins un sommet relié à tous les autres. (Faux : la chaîne A–B–C–D est connexe, aucun sommet n'est relié à tous.)
+- ✅ **C.** Une chaîne entre chaque paire de sommets. (Vrai.)
+- ❌ **D.** Une arête entre chaque paire de sommets. (Faux : c'est un graphe complet (cas particulier de graphe connexe).)
 
-**Explication.** Connexe = il existe une chaîne (un « chemin ») entre toute paire de sommets. Un arbre est connexe sans cycle, donc A est faux.
+**Explication.** Connexe = il existe une chaîne (un « chemin ») entre toute paire de sommets. Un arbre est connexe sans aucun cycle, et une chaîne A–B–C est connexe sans qu'aucun sommet soit relié à tous les autres.
 
 **Sources :**
 - « Un graphe (non orienté) est connexe s’il existe toujours une chaîne entre tous les couples de sommets distincts. » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 41*
 
 
-#### GRAPH-DS24-06 : réponse **B**
+#### GRAPH-DS24-06 : réponse **D**
 
 Dans un graphe non orienté, si le graphe est connexe, cela signifie que :
 
-- ❌ **A.** Tous les sommets sont reliés par des arêtes dans les deux sens. (Faux : ça décrirait plutôt un graphe complet.)
-- ✅ **B.** Il existe un chemin entre chaque paire de sommets, mais pas nécessairement directement. (Vrai.)
-- ❌ **C.** Le graphe contient au moins un cycle. (Faux (cas des arbres).)
-- ❌ **D.** Le graphe a exactement une arête par sommet. (Faux.)
+- ❌ **A.** Chaque sommet est relié directement à tous les autres par une arête. (Faux : ça décrit un graphe complet.)
+- ❌ **B.** Il contient au moins un cycle qui passe par tous les sommets. (Faux : c'est un cycle hamiltonien ; un arbre est connexe sans cycle.)
+- ❌ **C.** Chaque sommet a au moins deux voisins, donc aucun n'est isolé. (Faux : les feuilles d'un arbre n'ont qu'un voisin.)
+- ✅ **D.** Il existe une chaîne entre chaque paire de sommets, directe ou non. (Vrai : connexe ≠ complet.)
 
 **Explication.** Connexe ≠ complet : deux sommets peuvent être reliés via des intermédiaires.
 
@@ -89,14 +89,14 @@ Dans un graphe non orienté, si le graphe est connexe, cela signifie que :
 - « Ici, on ne peut pas aller de A à D : le graphe est donc non connexe. » : *Graph Analytics — Chapitre 2 (PDF), p. 18*
 
 
-#### GRAPH-DS24-15 : réponse **B**
+#### GRAPH-DS24-15 : réponse **D**
 
 Dans le contexte de la robustesse, que signifie la connectivité d'un graphe ?
 
-- ❌ **A.** La capacité à relier tous les nœuds du graphe avec le minimum d'arêtes. (Faux : c'est la définition d'un arbre couvrant.)
-- ✅ **B.** La capacité du graphe à rester connecté malgré la suppression d'une partie de ses éléments. (Vrai.)
-- ❌ **C.** Le nombre d'arêtes dans le graphe. (Faux.)
-- ❌ **D.** Le temps nécessaire pour trouver le chemin le plus court entre deux nœuds. (Faux.)
+- ❌ **A.** Le nombre minimal d'arêtes nécessaires pour relier tous les nœuds. (Faux : c'est la taille d'un arbre couvrant (n − 1).)
+- ❌ **B.** Le fait que le graphe soit connexe ou non, sans autre nuance. (Faux : c'est la connexité, propriété binaire.)
+- ❌ **C.** Le nombre moyen de voisins directs de chaque nœud du graphe. (Faux : c'est le degré moyen.)
+- ✅ **D.** La capacité du graphe à rester connecté malgré des suppressions. (Vrai : la connectivité MESURE la résistance à la déconnexion.)
 
 **Explication.** Connexité = propriété binaire (relié ou non). Connectivité = MESURE de la résistance à la déconnexion (par exemple : il faut supprimer 2 arêtes, donc connectivité = 2).
 
@@ -125,14 +125,14 @@ La matrice d'adjacence d'un graphe représente :
 ### Analyse de trajectoire & plus courts chemins
 
 
-#### GRAPH-DS24-07 : réponse **B**
+#### GRAPH-DS24-07 : réponse **C**
 
 Qu'est-ce que l'analyse de chemins dans les graphes ?
 
-- ❌ **A.** Mesure de la connectivité (Faux : c'est l'analyse de connectivité.)
-- ✅ **B.** Exploration des relations séquentielles. (Vrai.)
-- ❌ **C.** Analyse de la centralité. (Faux.)
-- ❌ **D.** Identification des clusters. (Faux : c'est la détection de communautés.)
+- ❌ **A.** Mesure de la connectivité du graphe. (Faux : c'est l'analyse de connectivité.)
+- ❌ **B.** Identification des clusters de nœuds. (Faux : c'est la détection de communautés.)
+- ✅ **C.** Exploration des relations séquentielles. (Vrai.)
+- ❌ **D.** Analyse de la centralité des nœuds. (Faux : c'est l'analyse de centralité.)
 
 **Explication.** L'analyse de chemins (de trajectoire) étudie les parcours, c'est-à-dire les suites de nœuds, pour trouver le « meilleur » chemin.
 
@@ -140,14 +140,14 @@ Qu'est-ce que l'analyse de chemins dans les graphes ?
 - « L'analyse de la trajectoire dans les graphes se concentre sur la compréhension, la représentation et l'optimisation des parcours entre différents nœuds d'un graphe. » : *Graph Analytics — Chapitre 2 (PDF), p. 7*
 
 
-#### GRAPH-DS24-08 : réponse **C**
+#### GRAPH-DS24-08 : réponse **A**
 
 L'analyse de chemins dans les graphes est utilisée pour :
 
-- ❌ **A.** Déterminer la centralité d'un nœud en fonction de ses connexions directes. (Faux : centralité de degré.)
-- ❌ **B.** Identifier des sous-ensembles de nœuds fortement interconnectés dans un graphe. (Faux : communautés.)
-- ✅ **C.** Trouver la séquence optimale de nœuds reliant un point de départ à un point d'arrivée, en minimisant certains critères comme la distance ou le coût. (Vrai.)
-- ❌ **D.** Analyser le nombre de cycles dans un graphe. (Faux.)
+- ✅ **A.** Trouver la suite de nœuds optimale entre un départ et une arrivée. (Vrai : en minimisant un critère (distance, temps, coût…).)
+- ❌ **B.** Déterminer l'importance d'un nœud d'après ses connexions directes. (Faux : centralité de degré.)
+- ❌ **C.** Identifier des groupes de nœuds fortement interconnectés. (Faux : communautés.)
+- ❌ **D.** Mesurer la résistance du réseau à la suppression de nœuds. (Faux : robustesse.)
 
 **Explication.** L'objectif est d'identifier le meilleur chemin selon un critère : distance, temps, coût…
 
@@ -159,10 +159,10 @@ L'analyse de chemins dans les graphes est utilisée pour :
 
 L'algorithme de Dijkstra fonctionne en :
 
-- ❌ **A.** Envisageant tous les chemins possibles et sélectionnant celui avec le poids total minimum. (Faux : c'est la force brute (exponentielle), alors que Dijkstra est polynomial.)
-- ❌ **B.** Assurant que tous les nœuds sont visités dans un ordre aléatoire. (Faux : l'ordre est fixé par la plus petite étiquette.)
-- ✅ **C.** Partant d'un nœud source, en explorant les voisins du nœud à chaque étape, jusqu'à ce que tous les nœuds aient été visités. (Vrai.)
-- ❌ **D.** Utilisant une méthode récursive pour déterminer le chemin le plus court. (Faux.)
+- ❌ **A.** Envisageant tous les chemins possibles et gardant celui de poids minimal. (Faux : c'est la force brute (exponentielle), alors que Dijkstra est polynomial.)
+- ❌ **B.** Relâchant tous les arcs du graphe |S|−1 fois, dans n'importe quel ordre. (Faux : c'est Bellman-Ford.)
+- ✅ **C.** Partant de la source et traitant à chaque étape le sommet non traité le plus proche. (Vrai : choix glouton de la plus petite étiquette.)
+- ❌ **D.** Explorant les sommets niveau par niveau, sans tenir compte des poids. (Faux : c'est un BFS.)
 
 **Explication.** Dijkstra est glouton : à chaque étape il traite le sommet non traité de plus petite étiquette, relâche ses arcs sortants et met à jour les étiquettes des voisins, jusqu'à ce que tous les sommets soient traités.
 
@@ -171,14 +171,14 @@ L'algorithme de Dijkstra fonctionne en :
 - « Complexité algorithmique : polynomiale » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 63*
 
 
-#### GRAPH-DS24-11 : réponse **B**
+#### GRAPH-DS24-11 : réponse **A**
 
 Dans l'algorithme de Dijkstra, quel est le rôle de la « table des distances » ?
 
-- ❌ **A.** Indiquer les poids des arêtes du graphe. (Faux : c'est la matrice d'adjacence valuée.)
-- ✅ **B.** Contenir la distance la plus courte connue entre le sommet de départ et chaque sommet du graphe. (Vrai.)
-- ❌ **C.** Connaître la structure du graphe. (Faux.)
-- ❌ **D.** Identifier les sommets déjà visités. (Faux : c'est l'ensemble des sommets traités (« verts »).)
+- ✅ **A.** Garder la plus courte distance connue depuis la source pour chaque sommet. (Vrai : mise à jour à chaque relâchement.)
+- ❌ **B.** Stocker le poids de chaque arête du graphe, lu une fois au départ. (Faux : c'est la matrice d'adjacence valuée.)
+- ❌ **C.** Mémoriser l'ordre dans lequel les sommets ont été traités. (Faux : c'est l'ensemble des sommets traités (« verts »).)
+- ❌ **D.** Indiquer pour chaque sommet son prédécesseur sur le meilleur chemin. (Faux : c'est la table des prédécesseurs, qui sert à reconstruire le chemin.)
 
 **Explication.** Les étiquettes (la table des distances) donnent la meilleure distance CONNUE depuis la source. Elles sont mises à jour à chaque relâchement, et à la fin ce sont les plus courts chemins.
 
@@ -201,14 +201,14 @@ Quand l'algorithme de Dijkstra s'arrête-t-il ?
 - « A la fin de l’algorithme, on a la valeur des plus courts chemins de s à tous les autres sommets » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 63*
 
 
-#### GRAPH-DS24-13 : réponse **C**
+#### GRAPH-DS24-13 : réponse **D**
 
 L'algorithme de Dijkstra ne peut être utilisé que pour des graphes avec :
 
-- ❌ **A.** Des arêtes ayant des poids négatifs. (Faux : c'est le cas de Bellman-Ford.)
-- ❌ **B.** Des graphes orientés uniquement. (Faux : il marche aussi en non orienté.)
-- ✅ **C.** Des graphes pondérés avec des arêtes ayant des poids non négatifs. (Vrai.)
-- ❌ **D.** Des graphes non pondérés. (Faux : il fonctionne (poids = 1), mais un BFS suffit dans ce cas.)
+- ❌ **A.** Des arêtes de poids quelconques, même négatifs. (Faux : c'est le cas de Bellman-Ford.)
+- ❌ **B.** Des graphes orientés uniquement, sans cycle. (Faux : il marche aussi en non orienté et avec des cycles.)
+- ❌ **C.** Des graphes non pondérés, où chaque arête vaut 1. (Faux : il fonctionne (poids = 1), mais un BFS suffit dans ce cas.)
+- ✅ **D.** Des poids positifs ou nuls sur les arêtes. (Vrai.)
 
 **Explication.** Dijkstra suppose des valuations positives ou nulles. Avec des poids négatifs, on utilise Bellman-Ford, qui détecte aussi les circuits absorbants.
 
@@ -219,16 +219,16 @@ L'algorithme de Dijkstra ne peut être utilisé que pour des graphes avec :
 ### Graphes valués & probabilistes
 
 
-#### GRAPH-DS24-10 : réponse **B**
+#### GRAPH-DS24-10 : réponse **D**
 
 Un graphe probabiliste est un graphe où :
 
-- ❌ **A.** Les sommets sont choisis aléatoirement. (Faux.)
-- ✅ **B.** Les arêtes sont présentes avec une probabilité déterminée par une fonction de distribution. (Meilleure réponse (arêtes associées à des probabilités).)
-- ❌ **C.** Les arêtes sont toutes équidistantes les unes des autres. (Faux.)
-- ❌ **D.** Chaque sommet est connecté à tous les autres sommets. (Faux : graphe complet.)
+- ❌ **A.** Les sommets sont tirés au hasard parmi un ensemble de sommets possibles. (Faux.)
+- ❌ **B.** Les arêtes ont toutes le même poids, égal à 1 divisé par leur nombre. (Faux : les probabilités ne sont pas forcément égales ; ce sont les lignes qui somment à 1.)
+- ❌ **C.** Chaque sommet est relié à tous les autres sommets du graphe. (Faux : c'est un graphe complet.)
+- ✅ **D.** Les arêtes sont associées à des probabilités de transition. (Vrai.)
 
-**Explication.** Graphe probabiliste = graphe valué par des probabilités (de transition). Sa matrice de transition a des lignes qui somment à 1, et sa puissance n donne l'état après n périodes. B est l'option la plus proche.
+**Explication.** Graphe probabiliste = graphe valué par des probabilités (de transition). Sa matrice de transition a des lignes qui somment à 1, et sa puissance n donne l'état après n périodes.
 
 **Sources :**
 - « Un graphe valué par des probabilités est dit probabiliste ou aléatoire. » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 55*
@@ -242,10 +242,10 @@ Un graphe probabiliste est un graphe où :
 
 Quel est l'impact d'une suppression de nœuds ou d'arêtes sur la robustesse d'un graphe ?
 
-- ❌ **A.** Le graphe devient toujours déconnecté. (Faux : « toujours ».)
-- ✅ **B.** Le graphe peut rester connecté ou perdre de la connectivité, selon sa robustesse. (Vrai.)
-- ❌ **C.** Le graphe conserve toujours sa connectivité quelle que soit la suppression. (Faux : « toujours ».)
-- ❌ **D.** La suppression de nœuds ou d'arêtes n'a aucun effet sur la robustesse. (Faux.)
+- ❌ **A.** Le graphe devient toujours déconnecté dès la première suppression. (Faux : « toujours ».)
+- ✅ **B.** Il peut rester connecté ou perdre de la connectivité, selon sa robustesse. (Vrai.)
+- ❌ **C.** Le graphe conserve toujours sa connectivité s'il possède un cycle. (Faux : un cycle ne protège pas de toutes les suppressions.)
+- ❌ **D.** Seule la suppression de nœuds a un effet, pas celle d'arêtes. (Faux : supprimer un pont (une arête) peut déconnecter le graphe.)
 
 **Explication.** La robustesse est justement la capacité à conserver ses propriétés (connexité…) malgré des suppressions. Le résultat dépend du graphe.
 
@@ -253,13 +253,13 @@ Quel est l'impact d'une suppression de nœuds ou d'arêtes sur la robustesse d'u
 - « La robustesse d'un graphe est un concept fondamental dans la théorie des graphes qui est liée à sa capacité à maintenir certaines propriétés (comme la connexité) » : *Graph Analytics — Chapitre 2 (PDF), p. 23*
 
 
-#### GRAPH-DS24-16 : réponse **B**
+#### GRAPH-DS24-16 : réponse **A**
 
 La résilience des nœuds d'un réseau fait référence à :
 
-- ❌ **A.** La capacité des nœuds à supporter un grand nombre d'arêtes. (Faux.)
-- ✅ **B.** La capacité du réseau à maintenir la connectivité même après la suppression de certains nœuds. (Vrai.)
-- ❌ **C.** La vitesse de traitement des informations entre les nœuds. (Faux.)
+- ✅ **A.** Le maintien de la connectivité quand des nœuds sont supprimés. (Vrai.)
+- ❌ **B.** La capacité du réseau à rester connecté quand on retire des arêtes. (Faux : c'est la résilience des bords (arêtes).)
+- ❌ **C.** La capacité d'un nœud à supporter un grand nombre d'arêtes. (Faux.)
 
 **Explication.** Résilience des nœuds = maintien de la connectivité quand on supprime des nœuds (résilience des bords = quand on supprime des arêtes).
 
@@ -271,10 +271,10 @@ La résilience des nœuds d'un réseau fait référence à :
 
 Quel est le principal avantage du théorème Max-Flow Min-Cut en pratique ?
 
-- ❌ **A.** Il permet de trouver le plus court chemin dans un graphe. (Faux : c'est Dijkstra / Bellman-Ford.)
-- ✅ **B.** Il aide à déterminer la capacité maximale de flux à travers un réseau, ce qui est essentiel pour la gestion des ressources dans les réseaux de transport ou de communication. (Vrai.)
-- ❌ **C.** Il permet de calculer le degré de chaque nœud dans un réseau. (Faux.)
-- ❌ **D.** Il aide à minimiser le nombre de nœuds dans un graphe. (Faux.)
+- ❌ **A.** Trouver le plus court chemin entre une source et un puits. (Faux : c'est Dijkstra / Bellman-Ford.)
+- ✅ **B.** Déterminer le flux maximal qu'un réseau peut acheminer. (Vrai : utile pour dimensionner un réseau et repérer les goulots.)
+- ❌ **C.** Calculer le degré de chaque nœud à partir des capacités. (Faux.)
+- ❌ **D.** Minimiser le nombre de nœuds pour relier la source au puits. (Faux.)
 
 **Explication.** Flot maximal source → puits = capacité de la coupe minimale. Il sert à dimensionner et à repérer les goulots d'étranglement.
 
@@ -300,14 +300,14 @@ Le théorème Max-Flow Min-Cut peut être appliqué dans quel domaine ?
 ### Centralités
 
 
-#### GRAPH-DS24-19 : réponse **B**
+#### GRAPH-DS24-19 : réponse **C**
 
 Un nœud ayant une haute centralité de degré est :
 
-- ❌ **A.** Peu connecté et donc peu important dans le réseau. (Faux.)
-- ✅ **B.** Très central, avec de nombreux liens directs avec d'autres nœuds. (Vrai.)
-- ❌ **C.** Un nœud qui ne joue aucun rôle dans les chemins les plus courts. (Faux : ça concerne la betweenness, et un hub est souvent sur beaucoup de plus courts chemins.)
-- ❌ **D.** Un nœud situé à l'extrémité du réseau. (Faux.)
+- ❌ **A.** Un nœud situé sur beaucoup de plus courts chemins entre d'autres nœuds. (Faux : c'est la betweenness (souvent élevée aussi, mais ce n'est pas la définition).)
+- ❌ **B.** Un nœud proche, en moyenne, de tous les autres nœuds du réseau. (Faux : c'est la centralité de proximité.)
+- ✅ **C.** Un nœud avec de nombreux liens directs vers d'autres nœuds. (Vrai.)
+- ❌ **D.** Un nœud relié à des nœuds eux-mêmes très bien connectés. (Faux : c'est la centralité du vecteur propre.)
 
 **Explication.** Centralité de degré = nombre de liens directs.
 
@@ -315,14 +315,14 @@ Un nœud ayant une haute centralité de degré est :
 - « Centralité de degré : Mesure le nombre de liens directs d'un nœud. » : *Graph Analytics — Chapitre 2 (PDF), p. 30*
 
 
-#### GRAPH-DS24-20 : réponse **B**
+#### GRAPH-DS24-20 : réponse **D**
 
 La centralité de betweenness mesure :
 
-- ❌ **A.** La quantité de flux entre les nœuds du réseau. (Faux.)
-- ✅ **B.** Combien de fois un nœud apparaît sur le chemin le plus court entre deux autres nœuds. (Vrai.)
-- ❌ **C.** Le nombre total de nœuds dans un réseau. (Faux.)
-- ❌ **D.** La proximité d'un nœud par rapport à tous les autres nœuds. (Faux : c'est la centralité de proximité (closeness).)
+- ❌ **A.** La quantité de flux qui transite entre deux nœuds voisins. (Faux.)
+- ❌ **B.** La distance moyenne entre un nœud et tous les autres nœuds. (Faux : c'est la centralité de proximité (closeness).)
+- ❌ **C.** Le nombre de liens directs d'un nœud, divisé par n − 1. (Faux : c'est la centralité de degré normalisée.)
+- ✅ **D.** Combien de fois un nœud est sur le plus court chemin entre deux autres. (Vrai.)
 
 **Explication.** Betweenness (interdépendance / intermédiarité) = fréquence de passage sur les plus courts chemins. Un nœud à forte betweenness joue le rôle de « pont ».
 
@@ -336,14 +336,14 @@ La centralité de betweenness mesure :
 ### Bases : graphes, degrés, chaînes
 
 
-#### GRAPH-DS25-01 : réponse **B**
+#### GRAPH-DS25-01 : réponse **A**
 
 Dans un graphe orienté, le degré d'un nœud est :
 
-- ❌ **A.** Toujours égal à sa centralité de degré (Faux : la centralité de degré est souvent normalisée (÷(n−1)), donc pas toujours égale.)
-- ✅ **B.** La somme de son in-degree et son out-degree (Vrai.)
-- ❌ **C.** Son nombre de voisins distincts (Faux.)
-- ❌ **D.** Le nombre d'arêtes du graphe (Faux.)
+- ✅ **A.** La somme de son degré entrant et de son degré sortant (Vrai : d(v) = d⁺(v) + d⁻(v).)
+- ❌ **B.** Son degré sortant, c'est-à-dire le nombre d'arcs qui en partent (Faux : ce n'est que d⁺(v).)
+- ❌ **C.** Son nombre de voisins distincts, quelle que soit l'orientation (Faux : différent dès qu'il y a des arcs dans les deux sens (u→v et v→u).)
+- ❌ **D.** Le maximum entre son degré entrant et son degré sortant (Faux.)
 
 **Explication.** En orienté : d(v) = d⁺(v) + d⁻(v), c'est-à-dire degré sortant + degré entrant. Un puits a d⁺ = 0, une source a d⁻ = 0.
 
@@ -371,10 +371,10 @@ Un arbre est :
 
 Dans un graphe orienté, un cycle simple est :
 
-- ❌ **A.** Un cycle où chaque arête est parcourue deux fois (Faux.)
-- ✅ **B.** Un cycle où aucun sommet n'est répété sauf le premier/dernier (Vrai.)
-- ❌ **C.** Un cycle contenant exactement trois nœuds (Faux : c'est un triangle.)
-- ❌ **D.** Un cycle où les arêtes n'ont pas de poids (Faux.)
+- ❌ **A.** Un cycle où chaque arc est parcouru exactement deux fois (Faux.)
+- ✅ **B.** Un cycle sans sommet répété, sauf le premier/dernier (Vrai.)
+- ❌ **C.** Un cycle qui passe une fois par chaque sommet du graphe (Faux : c'est un cycle hamiltonien.)
+- ❌ **D.** Un cycle qui contient exactement trois sommets distincts (Faux : c'est un triangle.)
 
 **Explication.** Un cycle (ou circuit, en orienté) élémentaire ne repasse par aucun sommet, sauf le sommet de départ, qui est aussi le sommet d'arrivée.
 
@@ -385,14 +385,14 @@ Dans un graphe orienté, un cycle simple est :
 ### Graphes valués & probabilistes
 
 
-#### GRAPH-DS25-02 : réponse **B**
+#### GRAPH-DS25-02 : réponse **C**
 
 Lequel des éléments suivants représente un graphe pondéré ?
 
 - ❌ **A.** Un graphe dont toutes les arêtes ont le même poids (Cas particulier sans intérêt, ce n'est pas la définition.)
-- ✅ **B.** Un graphe dont les arêtes sont étiquetées avec une valeur numérique (Vrai.)
-- ❌ **C.** Un graphe sans cycles (Faux : graphe acyclique.)
-- ❌ **D.** Un graphe contenant uniquement des arêtes orientées (Faux : graphe orienté.)
+- ❌ **B.** Un graphe dont les sommets sont numérotés de 1 à n (Faux : numéroter les sommets ne pondère rien.)
+- ✅ **C.** Un graphe dont chaque arête porte une valeur numérique (Vrai.)
+- ❌ **D.** Un graphe orienté dont chaque arc a un sens unique (Faux : c'est un graphe orienté.)
 
 **Explication.** Graphe valué (pondéré) : chaque arête ou arc porte une valeur (distance, coût, durée, probabilité…).
 
@@ -450,14 +450,14 @@ La marge totale d'une tâche correspond :
 - *Hors support de cours (connaissance générale / documentation officielle)* : Méthode MPM (ordonnancement de projet)
 
 
-#### GRAPH-DS25-11 : réponse **C**
+#### GRAPH-DS25-11 : réponse **D**
 
 La marge libre d'une tâche correspond :
 
 - ❌ **A.** Au retard possible sans retarder la date de fin du projet (Faux : c'est la marge totale.)
-- ❌ **B.** Au retard possible sans modifier la durée du chemin critique (Faux : idem.)
-- ✅ **C.** Au retard possible sans retarder la date au plus tôt de la tâche suivante (Vrai.)
-- ❌ **D.** Au retard possible tout en gardant la même marge totale (Faux.)
+- ❌ **B.** Au retard possible sans allonger la durée totale du chemin critique (Faux : idem, c'est la marge totale.)
+- ❌ **C.** À la marge totale de la tâche, diminuée de sa propre durée (Faux : formule inventée.)
+- ✅ **D.** Au retard possible sans retarder le début au plus tôt des successeurs (Vrai.)
 
 **Explication.** Marge libre = retard possible sans décaler le début au plus tôt d'AUCUN successeur. On a toujours marge libre ≤ marge totale.
 
@@ -537,14 +537,14 @@ Quel algorithme est utilisé pour détecter des communautés dans les graphes ?
 ### Connexité & connectivité
 
 
-#### GRAPH-DS25-15 : réponse **D**
+#### GRAPH-DS25-15 : réponse **B**
 
 Un « bridge » (arête critique) est :
 
-- ❌ **A.** Une arête dont la suppression crée un cycle (Faux : supprimer une arête ne crée jamais de cycle.)
-- ❌ **B.** Une arête qui relie deux communautés (Pas forcément : une arête entre communautés n'est pas forcément un pont.)
-- ❌ **C.** Une arête reliant deux nœuds fortement connectés (Faux.)
-- ✅ **D.** Une arête dont la suppression augmente le nombre de composantes connexes (Vrai.)
+- ❌ **A.** Une arête dont la suppression crée un cycle dans le graphe (Faux : supprimer une arête ne crée jamais de cycle.)
+- ✅ **B.** Une arête dont la suppression augmente le nombre de composantes (Vrai.)
+- ❌ **C.** Une arête qui relie deux communautés distinctes du graphe (Pas forcément : une arête entre communautés n'est pas forcément un pont.)
+- ❌ **D.** Une arête dont les deux extrémités sont des points d'articulation (Faux : deux points d'articulation peuvent être reliés par une arête d'un cycle.)
 
 **Explication.** Pont (bridge) = isthme : retirer cette arête déconnecte le graphe. C'est l'équivalent, pour les arêtes, du point d'articulation.
 
@@ -552,14 +552,14 @@ Un « bridge » (arête critique) est :
 - « Dans un graphe connexe un isthme est une arête dont la suppression créé deux composantes » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 43*
 
 
-#### GRAPH-DS25-20 : réponse **A**
+#### GRAPH-DS25-20 : réponse **B**
 
 Une composante fortement connexe dans un graphe orienté est :
 
-- ✅ **A.** Un sous-graphe où l'on peut aller d'un nœud à un autre dans les deux sens (Vrai.)
-- ❌ **B.** Un sous-graphe contenant des cycles (Incomplet : contenir un cycle ne suffit pas.)
-- ❌ **C.** Un ensemble où tous les nœuds ont un in-degree > 2 (Faux.)
-- ❌ **D.** Un ensemble dont toutes les arêtes ont le même poids (Faux.)
+- ❌ **A.** Un sous-graphe qui contient au moins un circuit orienté (Incomplet : contenir un circuit ne suffit pas.)
+- ✅ **B.** Un sous-graphe où tout nœud atteint tout autre, dans les deux sens (Vrai.)
+- ❌ **C.** Un sous-graphe connexe quand on ignore le sens des arcs (Faux : c'est la connexité FAIBLE.)
+- ❌ **D.** Un sous-graphe où tous les nœuds ont un degré entrant ≥ 1 (Faux.)
 
 **Explication.** CFC : pour tout u, v de la composante, il existe un chemin u → v ET un chemin v → u. Le graphe des composantes (CFC contractées) est acyclique.
 
@@ -589,14 +589,14 @@ La matrice laplacienne d'un graphe est définie par (A = matrice d'adjacence ; D
 ### Robustesse, résilience & flots
 
 
-#### GRAPH-DS25-19 : réponse **B**
+#### GRAPH-DS25-19 : réponse **D**
 
 Lequel de ces éléments indique une vulnérabilité structurelle dans un graphe ?
 
-- ❌ **A.** Une forte densité (Faux : signe de robustesse.)
-- ✅ **B.** Un point d'articulation (Vrai.)
-- ❌ **C.** Un degré moyen élevé (Faux : signe de robustesse.)
-- ❌ **D.** Une connectivité forte (Faux : signe de robustesse.)
+- ❌ **A.** Une forte densité de liens (Faux : signe de robustesse.)
+- ❌ **B.** Un degré moyen très élevé (Faux : signe de robustesse.)
+- ❌ **C.** Une connectivité en arêtes de 3 (Faux : il faut supprimer 3 arêtes pour déconnecter : signe de robustesse.)
+- ✅ **D.** Un point d'articulation (Vrai.)
 
 **Explication.** Point d'articulation = sommet dont la suppression déconnecte le graphe : c'est un point unique de défaillance.
 
@@ -610,14 +610,14 @@ Lequel de ces éléments indique une vulnérabilité structurelle dans un graphe
 ### Bases : graphes, degrés, chaînes
 
 
-#### GRAPH-C01 : réponse **B**
+#### GRAPH-C01 : réponse **D**
 
 Un graphe non orienté possède 7 arêtes. Que vaut la somme des degrés de ses sommets ?
 
 - ❌ **A.** 7 (Faux : chaque arête est comptée deux fois.)
-- ✅ **B.** 14 (Vrai.)
-- ❌ **C.** 21 (Faux.)
-- ❌ **D.** Impossible à savoir sans le nombre de sommets (Faux : le résultat ne dépend pas du nombre de sommets.)
+- ❌ **B.** 21 (Faux.)
+- ❌ **C.** Impossible à savoir sans le nombre de sommets (Faux : le résultat ne dépend pas du nombre de sommets.)
+- ✅ **D.** 14 (Vrai : 2 × 7.)
 
 **Explication.** Lemme des poignées de mains : Σ deg(v) = 2|E| = 2 × 7 = 14. Chaque arête compte une fois pour chacune de ses deux extrémités.
 
@@ -625,14 +625,14 @@ Un graphe non orienté possède 7 arêtes. Que vaut la somme des degrés de ses 
 - « La somme des degrés des sommets d’un graphe (orienté ou non) est égale à deux fois le nombre de ses arcs (ou arêtes). » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 18*
 
 
-#### GRAPH-C02 : réponse **B**
+#### GRAPH-C02 : réponse **A**
 
 Peut-on construire un graphe dont les degrés des sommets sont 3, 3, 2, 1 ?
 
-- ❌ **A.** Oui, n'importe quelle suite de degrés est réalisable (Faux.)
-- ✅ **B.** Non, car il y aurait 3 sommets de degré impair (Vrai.)
-- ❌ **C.** Oui, car la somme des degrés vaut 9 (Faux : une somme impaire est justement impossible.)
-- ❌ **D.** Non, car un graphe ne peut pas avoir deux sommets de même degré (Faux.)
+- ✅ **A.** Non, car il y aurait 3 sommets de degré impair (Vrai : la somme 9 est impaire, alors qu'elle doit valoir 2|E|.)
+- ❌ **B.** Oui, car on peut relier le premier sommet aux trois autres (Faux : il resterait des degrés impossibles à compléter ; la somme impaire l'interdit de toute façon.)
+- ❌ **C.** Oui, à condition d'autoriser une boucle sur un sommet (Faux : une boucle ajoute 2 au degré, la somme resterait impaire.)
+- ❌ **D.** Non, car deux sommets ne peuvent pas avoir le même degré (Faux : deux sommets peuvent tout à fait avoir le même degré.)
 
 **Explication.** Le nombre de sommets de degré impair est toujours pair. Ici 3, 3 et 1 font trois sommets impairs, et la somme 9 est impaire alors qu'elle doit valoir 2|E|. C'est donc impossible.
 
@@ -640,14 +640,14 @@ Peut-on construire un graphe dont les degrés des sommets sont 3, 3, 2, 1 ?
 - « Dans un graphe, le nombre de sommets de degré impair est toujours pair » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 18*
 
 
-#### GRAPH-C03 : réponse **B**
+#### GRAPH-C03 : réponse **C**
 
 Dans un graphe orienté, un sommet dont le degré sortant est nul est appelé :
 
 - ❌ **A.** Une source (Faux : la source a un degré ENTRANT nul.)
-- ✅ **B.** Un puits (Vrai.)
-- ❌ **C.** Un point d'articulation (Faux.)
-- ❌ **D.** Une boucle (Faux : une boucle est une arête d'un sommet vers lui-même.)
+- ❌ **B.** Un point d'articulation (Faux : un point d'articulation déconnecte le graphe si on le retire.)
+- ✅ **C.** Un puits (Vrai.)
+- ❌ **D.** Une feuille (Faux : terme employé pour les arbres (sommet de degré 1).)
 
 **Explication.** Puits : degré sortant = 0 (on y entre, on n'en sort pas). Source : degré entrant = 0.
 
@@ -655,14 +655,14 @@ Dans un graphe orienté, un sommet dont le degré sortant est nul est appelé :
 - « Un puits est un sommet d'un graphe orienté dont le degré sortant est égal à 0. » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 17*
 
 
-#### GRAPH-C04 : réponse **B**
+#### GRAPH-C04 : réponse **D**
 
 Une chaîne qui passe une et une seule fois par TOUTES LES ARÊTES d'un graphe est dite :
 
-- ❌ **A.** Hamiltonienne (Faux : hamiltonien concerne les sommets.)
-- ✅ **B.** Eulérienne (Vrai.)
-- ❌ **C.** Élémentaire (Faux : élémentaire = aucun sommet répété.)
-- ❌ **D.** Critique (Faux.)
+- ❌ **A.** Hamiltonienne (Faux : hamiltonien concerne les SOMMETS.)
+- ❌ **B.** Élémentaire (Faux : élémentaire = aucun sommet répété.)
+- ❌ **C.** Simple (Faux : simple = chaque arête AU PLUS une fois, pas forcément toutes.)
+- ✅ **D.** Eulérienne (Vrai.)
 
 **Explication.** Eulérien = toutes les ARÊTES une fois (le problème du dessin sans lever le crayon). Hamiltonien = tous les SOMMETS une fois.
 
@@ -671,13 +671,13 @@ Une chaîne qui passe une et une seule fois par TOUTES LES ARÊTES d'un graphe e
 - « Chaîne Hamiltonienne : Chaîne passant une et une seule fois par tous les sommets d’un graphe » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 24*
 
 
-#### GRAPH-C05 : réponse **B**
+#### GRAPH-C05 : réponse **A**
 
 Une chaîne dans laquelle chaque ARÊTE apparaît au plus une fois est dite :
 
-- ❌ **A.** Élémentaire (Faux : élémentaire concerne les sommets.)
-- ✅ **B.** Simple (Vrai.)
-- ❌ **C.** Fermée (Faux.)
+- ✅ **A.** Simple (Vrai.)
+- ❌ **B.** Élémentaire (Faux : élémentaire concerne les sommets.)
+- ❌ **C.** Fermée (Faux : fermée = départ et arrivée confondus.)
 - ❌ **D.** Eulérienne (Faux : eulérienne = TOUTES les arêtes exactement une fois.)
 
 **Explication.** Chaîne simple : chaque arête au plus une fois. Chaîne élémentaire : chaque sommet au plus une fois. Chaîne fermée : départ = arrivée.
@@ -693,10 +693,10 @@ Une chaîne dans laquelle chaque ARÊTE apparaît au plus une fois est dite :
 
 Pour un graphe ORIENTÉ, la matrice d'adjacence :
 
-- ❌ **A.** Est toujours symétrique (Faux : c'est le cas des graphes non orientés.)
-- ✅ **B.** N'est en général pas symétrique (Vrai.)
-- ❌ **C.** Contient des 1 partout sur la diagonale (Faux.)
-- ❌ **D.** Contient la distance minimale entre chaque paire de sommets (Faux.)
+- ❌ **A.** Est toujours symétrique, comme pour un graphe non orienté (Faux : c'est le cas des graphes non orientés.)
+- ✅ **B.** N'est en général pas symétrique (Vrai : i → j n'implique pas j → i.)
+- ❌ **C.** Est symétrique si et seulement si le graphe est sans boucle (Faux : les boucles ne concernent que la diagonale, pas la symétrie.)
+- ❌ **D.** A une diagonale remplie de 1, un par sommet (Faux : la diagonale est nulle sauf boucle.)
 
 **Explication.** M(i,j) = 1 si i → j. L'arc i → j n'implique pas l'arc j → i, donc la matrice n'est pas symétrique. La diagonale est nulle sauf en cas de boucle.
 
@@ -704,14 +704,14 @@ Pour un graphe ORIENTÉ, la matrice d'adjacence :
 - « La matrice n’est pas symétrique » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 32*
 
 
-#### GRAPH-C07 : réponse **B**
+#### GRAPH-C07 : réponse **C**
 
 Si M est la matrice d'adjacence d'un graphe, que représente le coefficient (i, j) de M³ ?
 
-- ❌ **A.** La distance entre i et j (Faux.)
-- ✅ **B.** Le nombre de chemins de longueur 3 entre i et j (Vrai.)
-- ❌ **C.** Le nombre de cycles passant par i (Faux.)
-- ❌ **D.** Le degré de i à la puissance 3 (Faux.)
+- ❌ **A.** La longueur du plus court chemin entre i et j, si elle vaut 3 (Faux : Mᵏ compte des chemins, il ne donne pas de distance.)
+- ❌ **B.** Le nombre de chemins élémentaires de longueur ≤ 3 entre i et j (Faux : longueur EXACTEMENT 3, et les chemins ne sont pas forcément élémentaires.)
+- ✅ **C.** Le nombre de chemins de longueur 3 entre i et j (Vrai.)
+- ❌ **D.** Le nombre de cycles de longueur 3 passant par i et j (Faux : seuls les coefficients diagonaux M³(i,i) concernent des circuits.)
 
 **Explication.** M^k(i,j) compte les chemins (non forcément élémentaires) de longueur k de i vers j. Exemple du cours : M³(1,4) = 7 chemins de longueur 3 entre A et D.
 
@@ -722,14 +722,14 @@ Si M est la matrice d'adjacence d'un graphe, que représente le coefficient (i, 
 ### Graphes valués & probabilistes
 
 
-#### GRAPH-C08 : réponse **B**
+#### GRAPH-C08 : réponse **D**
 
 Dans la matrice de transition d'un graphe probabiliste, quelle propriété est toujours vérifiée ?
 
 - ❌ **A.** Elle est symétrique (Faux.)
-- ✅ **B.** La somme de chaque ligne vaut 1 (Vrai.)
-- ❌ **C.** Sa diagonale est nulle (Faux : rester dans le même état est possible.)
-- ❌ **D.** La somme de chaque colonne vaut 0 (Faux.)
+- ❌ **B.** Sa diagonale est nulle (Faux : rester dans le même état est possible.)
+- ❌ **C.** La somme de chaque colonne vaut 1 (Faux : ce sont les LIGNES (transitions depuis un état) qui somment à 1.)
+- ✅ **D.** La somme de chaque ligne vaut 1 (Vrai.)
 
 **Explication.** Chaque ligne donne la loi de probabilité des transitions depuis un état : elle somme à 1. On élève la matrice à la puissance n pour obtenir l'état après n périodes ; elle finit par se stabiliser (état stable).
 
@@ -738,14 +738,14 @@ Dans la matrice de transition d'un graphe probabiliste, quelle propriété est t
 - « Elle représente alors l’état stable du graphe. » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 55*
 
 
-#### GRAPH-C09 : réponse **B**
+#### GRAPH-C09 : réponse **A**
 
 Comment obtient-on la répartition d'un graphe probabiliste après n périodes ?
 
-- ❌ **A.** En additionnant n fois la matrice de transition (Faux.)
-- ✅ **B.** En élevant la matrice de transition à la puissance n (Vrai.)
-- ❌ **C.** En inversant la matrice de transition (Faux.)
-- ❌ **D.** En appliquant Dijkstra n fois (Faux.)
+- ✅ **A.** En élevant la matrice de transition à la puissance n (Vrai : Pₙ = P₀ × Mⁿ.)
+- ❌ **B.** En multipliant n fois l'état initial par la transposée de la matrice (Faux : on utilise M, pas sa transposée (P₀ est un vecteur ligne).)
+- ❌ **C.** En additionnant n fois la matrice de transition à l'état initial (Faux : on multiplie, on n'additionne pas.)
+- ❌ **D.** En inversant la matrice de transition puis en l'élevant au carré (Faux.)
 
 **Explication.** État après n périodes : Pₙ = P₀ × Mⁿ.
 
@@ -756,14 +756,14 @@ Comment obtient-on la répartition d'un graphe probabiliste après n périodes ?
 ### Analyse de trajectoire & plus courts chemins
 
 
-#### GRAPH-C10 : réponse **B**
+#### GRAPH-C10 : réponse **C**
 
 Dans l'exemple du cours (Dijkstra depuis M), quel est le plus court trajet de M à S et sa durée ?
 
 - ❌ **A.** M → N → S, 12 minutes (Faux : 12 > 11.)
-- ✅ **B.** M → N → L → S, 11 minutes (Vrai.)
-- ❌ **C.** M → E → S, 20 minutes (Faux.)
-- ❌ **D.** M → L → S, 12 minutes (Faux : M→L direct coûte 7, donc 7 + 5 = 12.)
+- ❌ **B.** M → L → S, 12 minutes (Faux : M→L direct coûte 7, donc 7 + 5 = 12.)
+- ✅ **C.** M → N → L → S, 11 minutes (Vrai.)
+- ❌ **D.** M → N → L → S, 10 minutes (Faux : 4 + 2 + 5 = 11.)
 
 **Explication.** M→N = 4, N→L = 2 (L atteint en 6 min), L→S = 5, soit 11 minutes. Le passage direct N→S donnait 12 minutes.
 
@@ -776,10 +776,10 @@ Dans l'exemple du cours (Dijkstra depuis M), quel est le plus court trajet de M 
 
 Quelle caractéristique distingue Bellman-Ford de Dijkstra ?
 
-- ❌ **A.** Bellman-Ford est plus rapide (Faux : il est plus lent.)
+- ❌ **A.** Bellman-Ford est plus rapide, car il évite d'utiliser une file de priorité (Faux : il est plus lent, O(V×E).)
 - ✅ **B.** Bellman-Ford accepte des poids négatifs et détecte les circuits absorbants (Vrai.)
-- ❌ **C.** Bellman-Ford ne fonctionne que sur des graphes non orientés (Faux.)
-- ❌ **D.** Bellman-Ford ne calcule qu'un seul plus court chemin (Faux : il calcule les plus courts chemins vers TOUS les sommets.)
+- ❌ **C.** Bellman-Ford trouve les chemins en ignorant les poids, comme un BFS (Faux : il tient compte des poids.)
+- ❌ **D.** Bellman-Ford ne calcule le plus court chemin que vers un seul sommet cible (Faux : il calcule les plus courts chemins vers TOUS les sommets.)
 
 **Explication.** Bellman-Ford (correction d'étiquettes) relâche tous les arcs à chaque itération, |S|−1 fois. Il tolère les poids négatifs et détecte un circuit de poids total négatif lors d'une étape de contrôle. Il est plus lent : O(V×E) contre O((V+E) log V) pour Dijkstra.
 
@@ -787,14 +787,14 @@ Quelle caractéristique distingue Bellman-Ford de Dijkstra ?
 - « Contrairement à l'algorithme de Dijkstra, l'algorithme de Bellman-Ford autorise la présence de certains arcs de poids négatif » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 93*
 
 
-#### GRAPH-C12 : réponse **B**
+#### GRAPH-C12 : réponse **C**
 
 Quelle est la complexité classique de Bellman-Ford (V sommets, E arêtes) ?
 
 - ❌ **A.** O((V+E) log V) (Faux : c'est Dijkstra avec un tas.)
-- ✅ **B.** O(V × E) (Vrai.)
-- ❌ **C.** O(log V) (Faux.)
-- ❌ **D.** O(V!) (Faux.)
+- ❌ **B.** O(V + E) (Faux : c'est un simple parcours BFS/DFS.)
+- ✅ **C.** O(V × E) (Vrai.)
+- ❌ **D.** O(V²) (Faux : c'est Dijkstra sans tas.)
 
 **Explication.** Bellman-Ford : O(V×E). Dijkstra avec un tas : O((V+E) log V).
 
@@ -806,10 +806,10 @@ Quelle est la complexité classique de Bellman-Ford (V sommets, E arêtes) ?
 
 Dans A*, la fonction d'évaluation est f(n) = g(n) + h(n). Que représente h(n) ?
 
-- ❌ **A.** Le coût réel depuis le départ jusqu'à n (Faux : ça, c'est g(n).)
+- ❌ **A.** Le coût réel parcouru depuis le départ jusqu'à n (Faux : ça, c'est g(n).)
 - ✅ **B.** Une estimation du coût restant entre n et l'objectif (Vrai.)
-- ❌ **C.** Le degré du sommet n (Faux.)
-- ❌ **D.** Le nombre de sommets déjà visités (Faux.)
+- ❌ **C.** Le coût total estimé d'un chemin passant par n (Faux : ça, c'est f(n).)
+- ❌ **D.** La pénalité appliquée aux nœuds déjà visités (Faux.)
 
 **Explication.** g(n) = coût réel déjà parcouru ; h(n) = heuristique, c'est-à-dire l'estimation du coût restant (par exemple la distance à vol d'oiseau). A* guide la recherche et accélère le calcul, notamment sur des graphes spatiaux.
 
@@ -821,10 +821,10 @@ Dans A*, la fonction d'évaluation est f(n) = g(n) + h(n). Que représente h(n) 
 
 Dans quel contexte l'algorithme A* est-il particulièrement adapté ?
 
-- ❌ **A.** Les graphes à poids négatifs (Faux : c'est Bellman-Ford.)
-- ✅ **B.** Les graphes spatiaux (réseaux routiers) avec une heuristique comme la distance à vol d'oiseau (Vrai.)
-- ❌ **C.** La détection de communautés (Faux : Louvain.)
-- ❌ **D.** Le calcul du flot maximal (Faux : Max-Flow / MPM (au sens du chapitre 1).)
+- ❌ **A.** Les graphes avec des arcs de poids négatif (Faux : c'est Bellman-Ford.)
+- ✅ **B.** Les graphes spatiaux, avec une heuristique de distance (Vrai : par exemple la distance à vol d'oiseau sur un réseau routier.)
+- ❌ **C.** Les graphes sans poids, où tous les arcs se valent (Faux : un simple BFS suffit.)
+- ❌ **D.** Les graphes denses où il faut toutes les paires de chemins (Faux : ce n'est pas l'objectif d'A*, qui cherche un chemin vers UN objectif.)
 
 **Explication.** A* exploite une heuristique géométrique pour explorer d'abord les directions prometteuses.
 
@@ -832,14 +832,14 @@ Dans quel contexte l'algorithme A* est-il particulièrement adapté ?
 - « L'algorithme A* est particulièrement utile lorsque vous avez un graphe spatial » : *Graph Analytics — Chapitre 2 (PDF), p. 13*
 
 
-#### GRAPH-C15 : réponse **B**
+#### GRAPH-C15 : réponse **D**
 
 Pour augmenter la fiabilité d'un réseau, on cherche plusieurs chemins redondants entre deux points. Quels algorithmes utilise-t-on ?
 
-- ❌ **A.** Louvain et la modularité (Faux.)
-- ✅ **B.** K-shortest paths et chemins disjoints (Vrai.)
-- ❌ **C.** BFS uniquement (Faux.)
-- ❌ **D.** Le calcul du laplacien (Faux.)
+- ❌ **A.** Dijkstra relancé en doublant le poids des arêtes (Faux : pas une méthode du cours.)
+- ❌ **B.** Louvain, pour regrouper les chemins en communautés (Faux : Louvain détecte des communautés, pas des chemins.)
+- ❌ **C.** Bellman-Ford, pour détecter les circuits absorbants (Faux : sans rapport avec la redondance.)
+- ✅ **D.** K-shortest paths et chemins disjoints (Vrai.)
 
 **Explication.** Diversité de chemins (path diversity) : on calcule les k plus courts chemins, ou des chemins disjoints, pour pouvoir rediriger le trafic en cas de panne.
 
@@ -847,14 +847,14 @@ Pour augmenter la fiabilité d'un réseau, on cherche plusieurs chemins redondan
 - « L'algorithme K-shortest paths ou les algorithmes de chemins disjoints (disjoint paths) peuvent être utilisés pour trouver plusieurs chemins entre deux points du réseau » : *Graph Analytics — Chapitre 2 (PDF), p. 14*
 
 
-#### GRAPH-C16 : réponse **B**
+#### GRAPH-C16 : réponse **C**
 
 Interdire le passage par une route fermée lors d'une recherche de chemin est un exemple de :
 
-- ❌ **A.** Contrainte d'inclusion (Faux.)
-- ✅ **B.** Contrainte d'exclusion (Vrai.)
-- ❌ **C.** Centralité de proximité (Faux.)
-- ❌ **D.** Résilience des bords (Faux.)
+- ❌ **A.** Contrainte d'inclusion (Faux : l'inclusion IMPOSE un passage.)
+- ❌ **B.** Contrainte de capacité (Faux : la capacité concerne les flots.)
+- ✅ **C.** Contrainte d'exclusion (Vrai.)
+- ❌ **D.** Contrainte de résilience (Faux.)
 
 **Explication.** Exclusion : interdire des nœuds ou des arêtes. Inclusion : imposer le passage par un nœud ou une arête.
 
@@ -865,14 +865,14 @@ Interdire le passage par une route fermée lors d'une recherche de chemin est un
 ### Connexité & connectivité
 
 
-#### GRAPH-C17 : réponse **B**
+#### GRAPH-C17 : réponse **A**
 
 Il faut supprimer au minimum 2 arêtes pour déconnecter un graphe connexe. Que peut-on dire ?
 
-- ❌ **A.** Sa connexité vaut 2 (Faux : la connexité n'est pas un nombre.)
-- ✅ **B.** Sa connectivité (en arêtes) vaut 2 (Vrai.)
-- ❌ **C.** Il possède 2 composantes connexes (Faux : il est connexe, donc il n'a qu'une composante.)
-- ❌ **D.** Il possède 2 points d'articulation (Faux.)
+- ✅ **A.** Sa connectivité (en arêtes) vaut 2 (Vrai.)
+- ❌ **B.** Sa connexité vaut 2 (Faux : la connexité n'est pas un nombre (connexe ou non).)
+- ❌ **C.** Il possède 2 composantes connexes (Faux : il est connexe, donc une seule composante.)
+- ❌ **D.** Il possède 2 ponts (Faux : un pont suffirait à lui seul à déconnecter le graphe.)
 
 **Explication.** La connexité est binaire (connexe ou non). La connectivité est un nombre : la résistance à la déconnexion.
 
@@ -880,14 +880,14 @@ Il faut supprimer au minimum 2 arêtes pour déconnecter un graphe connexe. Que 
 - « Il faut supprimer 2 arêtes pour déconnecter le graphe → connectivité = 2 » : *Graph Analytics — Chapitre 2 (PDF), p. 19*
 
 
-#### GRAPH-C18 : réponse **B**
+#### GRAPH-C18 : réponse **D**
 
 Le graphe des composantes fortement connexes d'un graphe orienté (chaque CFC contractée en un sommet) est toujours :
 
 - ❌ **A.** Complet (Faux.)
-- ✅ **B.** Acyclique (Vrai.)
+- ❌ **B.** Fortement connexe (Faux (sauf s'il n'y a qu'une seule CFC).)
 - ❌ **C.** Non orienté (Faux.)
-- ❌ **D.** Fortement connexe (Faux (sauf s'il n'y a qu'une seule CFC).)
+- ✅ **D.** Acyclique (Vrai : c'est un DAG.)
 
 **Explication.** S'il y avait un circuit entre deux CFC, elles ne formeraient qu'une seule CFC. Le graphe des composantes est donc un DAG.
 
@@ -895,14 +895,14 @@ Le graphe des composantes fortement connexes d'un graphe orienté (chaque CFC co
 - « Le graphe des composantes est toujours » : *Graph Analytics — Chapitre 1 : théorie des graphes (PPTX), slide 47*
 
 
-#### GRAPH-C19 : réponse **B**
+#### GRAPH-C19 : réponse **C**
 
 Quels algorithmes d'exploration permettent de déterminer si un graphe est connexe et d'identifier ses composantes ?
 
-- ❌ **A.** Dijkstra et A* (Faux.)
-- ✅ **B.** DFS et BFS (Vrai.)
-- ❌ **C.** Louvain et Katz (Faux.)
-- ❌ **D.** Bellman-Ford et MPM (Faux.)
+- ❌ **A.** Dijkstra et A* (Faux : plus courts chemins.)
+- ❌ **B.** Louvain et Katz (Faux : communautés et centralité.)
+- ✅ **C.** DFS et BFS (Vrai.)
+- ❌ **D.** Bellman-Ford et Floyd (Faux : plus courts chemins.)
 
 **Explication.** Un parcours en profondeur (DFS) ou en largeur (BFS) depuis un sommet atteint toute sa composante connexe. On relance le parcours depuis un sommet non visité pour trouver les autres composantes.
 
@@ -917,10 +917,10 @@ Quels algorithmes d'exploration permettent de déterminer si un graphe est conne
 
 Quelle est la différence entre robustesse et résilience d'un réseau ?
 
-- ❌ **A.** Aucune, ce sont des synonymes (Faux : le cours les distingue.)
-- ✅ **B.** La robustesse est la capacité à résister à une perturbation ; la résilience inclut en plus la capacité à retrouver son fonctionnement après (Vrai.)
-- ❌ **C.** La robustesse concerne les arêtes, la résilience concerne les nœuds (Faux : les deux notions concernent nœuds et arêtes.)
-- ❌ **D.** La résilience se mesure avec la modularité (Faux.)
+- ❌ **A.** La robustesse concerne les arêtes, la résilience concerne les nœuds (Faux : les deux notions concernent nœuds et arêtes.)
+- ✅ **B.** La résilience inclut en plus la capacité à retrouver son fonctionnement (Vrai : robustesse = résister ; résilience = résister ET récupérer.)
+- ❌ **C.** La robustesse est mesurée après la panne, la résilience avant (Faux : c'est plutôt l'inverse, la résilience inclut l'après.)
+- ❌ **D.** Ce sont des synonymes, employés selon le domaine d'application (Faux : le cours les distingue.)
 
 **Explication.** Robustesse : résister sans perdre ses propriétés. Résilience : maintenir ou RÉCUPÉRER son fonctionnement (continuité et récupération).
 
@@ -928,14 +928,14 @@ Quelle est la différence entre robustesse et résilience d'un réseau ?
 - « Capacité à maintenir ou retrouver son fonctionnement après une perturbation. » : *Graph Analytics — Chapitre 2 (PDF), p. 24*
 
 
-#### GRAPH-C21 : réponse **B**
+#### GRAPH-C21 : réponse **C**
 
 Un attaquant veut fragmenter un réseau en supprimant un seul nœud. Quelle cible est la plus efficace selon le cours ?
 
-- ❌ **A.** Un nœud de degré 1 en périphérie (Faux.)
-- ✅ **B.** Un nœud fortement connecté, ayant beaucoup de liens vers d'autres nœuds (Vrai.)
-- ❌ **C.** Un nœud choisi au hasard (Faux : les réseaux résistent bien aux pannes aléatoires, moins aux attaques ciblées.)
-- ❌ **D.** Le nœud ayant le plus petit identifiant (Faux.)
+- ❌ **A.** Un nœud de degré 1 situé en périphérie du réseau (Faux : sa suppression n'isole que lui-même.)
+- ❌ **B.** Un nœud choisi au hasard, pour ne pas être détecté (Faux : les réseaux résistent bien aux pannes aléatoires.)
+- ✅ **C.** Un nœud ayant beaucoup de liens vers d'autres nœuds (Vrai : un hub.)
+- ❌ **D.** Le nœud le plus éloigné du centre du réseau (Faux : un nœud périphérique a peu d'impact.)
 
 **Explication.** Supprimer un nœud très connecté (un hub, ou un nœud à forte betweenness) peut isoler plusieurs parties du réseau. Les mesures de centralité servent à repérer ces nœuds critiques.
 
@@ -946,14 +946,14 @@ Un attaquant veut fragmenter un réseau en supprimant un seul nœud. Quelle cibl
 ### Centralités
 
 
-#### GRAPH-C22 : réponse **B**
+#### GRAPH-C22 : réponse **D**
 
 Quelle centralité attribue un score élevé à un nœud parce qu'il est connecté à des nœuds eux-mêmes importants ?
 
 - ❌ **A.** Centralité de degré (Faux : seul le nombre de liens compte.)
-- ✅ **B.** Centralité du vecteur propre (Vrai.)
+- ❌ **B.** Centralité d'intermédiarité (Faux : elle compte le passage sur les plus courts chemins.)
 - ❌ **C.** Centralité de proximité (Faux : c'est une question de distance.)
-- ❌ **D.** Densité (Faux.)
+- ✅ **D.** Centralité du vecteur propre (Vrai.)
 
 **Explication.** Centralité de vecteur propre : l'importance d'un nœud dépend de celle de ses voisins. Katz l'étend en tenant compte des chemins plus longs, avec une atténuation.
 
@@ -964,13 +964,13 @@ Quelle centralité attribue un score élevé à un nœud parce qu'il est connect
 ### Communautés
 
 
-#### GRAPH-C23 : réponse **B**
+#### GRAPH-C23 : réponse **C**
 
 Une communauté de 4 nœuds contient 5 arêtes internes (graphe non orienté). Quelle est sa densité ?
 
 - ❌ **A.** 5/16 ≈ 0,31 (Faux : n² n'est pas le bon dénominateur.)
-- ✅ **B.** 10/12 ≈ 0,83 (Vrai (formule du cours).)
-- ❌ **C.** 5/12 ≈ 0,42 (Faux : on a oublié le facteur 2 (ou divisé par n(n−1) au lieu de n(n−1)/2).)
+- ❌ **B.** 5/12 ≈ 0,42 (Faux : on a oublié le facteur 2 (ou divisé par n(n−1) au lieu de n(n−1)/2).)
+- ✅ **C.** 10/12 ≈ 0,83 (Vrai (formule du cours).)
 - ❌ **D.** 1 (Faux : il manque un lien pour avoir une clique.)
 
 **Explication.** Densité = 2m / [n(n−1)] = 10 / 12 ≈ 0,83. C'est équivalent à m / (n(n−1)/2) = 5/6. Le groupe a 83 % des liens possibles.
@@ -979,14 +979,14 @@ Une communauté de 4 nœuds contient 5 arêtes internes (graphe non orienté). Q
 - « Exemple 4 nœuds et 5 arêtes : densité = 2×5 / (4×3) = 10/12 ≈ 0,83. » : *Graph Analytics — Chapitre 3 (PDF), p. 9*
 
 
-#### GRAPH-C24 : réponse **B**
+#### GRAPH-C24 : réponse **A**
 
 Groupe A : 3 nœuds, groupe B : 4 nœuds, 2 liens entre les deux groupes. Quelle est la densité inter-communautés ?
 
-- ❌ **A.** 2/7 ≈ 0,29 (Faux.)
-- ✅ **B.** 2/12 ≈ 0,167 (Vrai.)
-- ❌ **C.** 2/21 ≈ 0,095 (Faux.)
-- ❌ **D.** 12/2 = 6 (Faux.)
+- ✅ **A.** 2/12 ≈ 0,167 (Vrai : 2 / (3×4).)
+- ❌ **B.** 2/7 ≈ 0,29 (Faux : on ne divise pas par le nombre de nœuds.)
+- ❌ **C.** 2/21 ≈ 0,095 (Faux : 21 = paires possibles entre les 7 nœuds, pas entre les deux groupes.)
+- ❌ **D.** 4/12 ≈ 0,33 (Faux : chaque lien ne compte qu'une fois.)
 
 **Explication.** Densité inter = m₁₂ / (n₁ × n₂) = 2 / (3×4) = 0,167. Une densité inter faible et une densité intra forte indiquent des groupes bien séparés.
 
@@ -994,14 +994,14 @@ Groupe A : 3 nœuds, groupe B : 4 nœuds, 2 liens entre les deux groupes. Quelle
 - « Densité inter = 2 / (3×4) = 0,167 » : *Graph Analytics — Chapitre 3 (PDF), p. 10*
 
 
-#### GRAPH-C25 : réponse **C**
+#### GRAPH-C25 : réponse **A**
 
 Quelle notion correspond à « un sous-graphe maximal dans lequel chaque nœud a au moins k voisins dans ce sous-graphe » ?
 
-- ❌ **A.** k-clique (Faux.)
-- ❌ **B.** k-clan (Faux.)
-- ✅ **C.** k-core (Vrai.)
-- ❌ **D.** Quasi-clique (Faux.)
+- ✅ **A.** k-core (Vrai.)
+- ❌ **B.** k-clan (Faux : distance interne ≤ k.)
+- ❌ **C.** k-clique (Faux : distance ≤ k dans le graphe.)
+- ❌ **D.** Quasi-clique (Faux : densité au-dessus d'un seuil.)
 
 **Explication.** k-core : degré interne ≥ k. k-clique : distance ≤ k dans le graphe. k-clan : distance ≤ k À L'INTÉRIEUR du sous-graphe. Quasi-clique : densité au-dessus d'un seuil.
 
@@ -1009,14 +1009,14 @@ Quelle notion correspond à « un sous-graphe maximal dans lequel chaque nœud a
 - « Un k-core est un sous-graphe maximal dans lequel chaque nœud a au moins k voisins dans ce sous-graphe. » : *Graph Analytics — Chapitre 3 (PDF), p. 15*
 
 
-#### GRAPH-C26 : réponse **B**
+#### GRAPH-C26 : réponse **C**
 
 Quelle est la différence entre un k-clique et un k-clan ?
 
-- ❌ **A.** Aucune (Faux.)
-- ✅ **B.** Dans un k-clan, les chemins de longueur ≤ k doivent passer À L'INTÉRIEUR du sous-graphe ; dans un k-clique, ils peuvent passer par le reste du graphe (Vrai.)
-- ❌ **C.** Un k-clan exige que chaque nœud ait k voisins (Faux : c'est la définition du k-core.)
-- ❌ **D.** Un k-clique a toujours une densité de 1 (Faux : seulement pour k = 1.)
+- ❌ **A.** Un k-clan exige que chaque nœud ait au moins k voisins dans le groupe (Faux : c'est la définition du k-core.)
+- ❌ **B.** Un k-clique a toujours une densité de 1, contrairement au k-clan (Faux : seulement pour k = 1.)
+- ✅ **C.** Un k-clan exige des chemins courts À L'INTÉRIEUR du sous-graphe (Vrai : dans un k-clique, les chemins de longueur ≤ k peuvent passer par le reste du graphe.)
+- ❌ **D.** Un k-clique se définit par la distance, un k-clan par la densité (Faux : les deux se définissent par la distance.)
 
 **Explication.** k-clan = distance interne (dans le sous-graphe induit) ≤ k. Pour k = 1, un k-clique est une clique.
 
@@ -1024,14 +1024,14 @@ Quelle est la différence entre un k-clique et un k-clan ?
 - « k-clan Distance interne au sous-graphe ≤ k. » : *Graph Analytics — Chapitre 3 (PDF), p. 16*
 
 
-#### GRAPH-C27 : réponse **B**
+#### GRAPH-C27 : réponse **A**
 
 Que mesure la modularité Q d'une partition ?
 
-- ❌ **A.** Le nombre de communautés (Faux.)
-- ✅ **B.** Si les liens sont plus concentrés à l'intérieur des communautés que ce qu'on attendrait au hasard (Vrai.)
-- ❌ **C.** La distance moyenne entre les nœuds (Faux.)
-- ❌ **D.** La taille de la plus grande clique (Faux.)
+- ✅ **A.** Si les liens sont plus concentrés dans les communautés qu'au hasard (Vrai : on compare les liens observés aux liens attendus dans un modèle aléatoire.)
+- ❌ **B.** La part des nœuds qui appartiennent à une communauté non triviale (Faux.)
+- ❌ **C.** Le rapport entre la taille de la plus grande et de la plus petite communauté (Faux.)
+- ❌ **D.** La densité moyenne des communautés, pondérée par leur taille (Faux : la modularité compare à un modèle aléatoire, ce n'est pas une simple densité.)
 
 **Explication.** Q = 1/(2m) Σ [Aᵢⱼ − kᵢkⱼ/(2m)] δ(cᵢ,cⱼ) : on compare les liens observés aux liens attendus dans un modèle aléatoire. Q élevé = partition bien structurée. Ce n'est pas une vérité absolue, Q dépend de la résolution.
 
@@ -1039,14 +1039,14 @@ Que mesure la modularité Q d'une partition ?
 - « La modularité mesure si les liens sont davantage concentrés à l’intérieur des communautés que ce que l’on attendrait au hasard. » : *Graph Analytics — Chapitre 3 (PDF), p. 17*
 
 
-#### GRAPH-C28 : réponse **B**
+#### GRAPH-C28 : réponse **C**
 
 Quelles sont les deux phases que l'algorithme de Louvain répète ?
 
-- ❌ **A.** Tri topologique puis relâchement (Faux.)
-- ✅ **B.** Optimisation locale de la modularité puis agrégation des communautés en super-nœuds (Vrai.)
-- ❌ **C.** Calcul des valeurs propres puis seuillage (Faux.)
-- ❌ **D.** BFS puis DFS (Faux.)
+- ❌ **A.** Calcul des valeurs propres du laplacien, puis seuillage (Faux : c'est le clustering spectral.)
+- ❌ **B.** Suppression des arêtes les plus intermédiaires, puis recalcul (Faux : c'est Girvan-Newman.)
+- ✅ **C.** Optimisation locale de la modularité, puis agrégation (Vrai : les communautés sont contractées en super-nœuds.)
+- ❌ **D.** Fusion des deux plus proches communautés, puis mise à jour (Faux : c'est un clustering hiérarchique agglomératif classique.)
 
 **Explication.** Initialisation (chaque nœud forme sa propre communauté), puis on répète : déplacer les nœuds s'ils améliorent Q (optimisation locale), contracter les communautés en super-nœuds (agrégation). On s'arrête quand Q ne s'améliore plus.
 
@@ -1057,14 +1057,14 @@ Quelles sont les deux phases que l'algorithme de Louvain répète ?
 ### Évolution temporelle
 
 
-#### GRAPH-C29 : réponse **B**
+#### GRAPH-C29 : réponse **D**
 
 C(t) = {A, B, C, D} et C(t+1) = {A, B, C, E}. Quelle est l'autocorrélation (indice de Jaccard) ?
 
 - ❌ **A.** 3/4 = 0,75 (Faux : on divise par l'union, pas par la taille d'un ensemble.)
-- ✅ **B.** 3/5 = 0,60 (Vrai.)
+- ❌ **B.** 4/5 = 0,80 (Faux.)
 - ❌ **C.** 1/5 = 0,20 (Faux.)
-- ❌ **D.** 4/5 = 0,80 (Faux.)
+- ✅ **D.** 3/5 = 0,60 (Vrai.)
 
 **Explication.** |∩| = |{A,B,C}| = 3 ; |∪| = |{A,B,C,D,E}| = 5, donc C = 3/5 = 0,60. La stationnarité ζ est la moyenne de ces C(t,t+1) sur la période.
 
@@ -1087,14 +1087,14 @@ Semaine 2 : {A, B, C, E} ; semaine 3 : {A, C, E, F}. Quelle est l'autocorrélati
 - « Rappel : indice = taille de l’intersection / taille de l’union. » : *Graph Analytics — Chapitre 3 (PDF), p. 30*
 
 
-#### GRAPH-C31 : réponse **B**
+#### GRAPH-C31 : réponse **D**
 
 Deux communautés distinctes à l'instant t n'en forment plus qu'une à t+1. Comment s'appelle cet événement ?
 
-- ❌ **A.** Croissance (Faux : la croissance correspond à un groupe qui gagne des membres.)
-- ✅ **B.** Fusion (Vrai.)
-- ❌ **C.** Division (Faux : c'est l'inverse.)
-- ❌ **D.** Naissance (Faux.)
+- ❌ **A.** Croissance (Faux : un groupe qui gagne des membres.)
+- ❌ **B.** Division (Faux : c'est l'inverse.)
+- ❌ **C.** Contraction (Faux : un groupe qui perd des membres.)
+- ✅ **D.** Fusion (Vrai.)
 
 **Explication.** Les six événements du cours sont : croissance, contraction, fusion, division, naissance et disparition.
 
@@ -1109,10 +1109,10 @@ Deux communautés distinctes à l'instant t n'en forment plus qu'une à t+1. Com
 
 Sur quoi s'appuie la distribution spectrale pondérée d'un graphe ?
 
-- ❌ **A.** Sur les degrés uniquement (Faux.)
-- ✅ **B.** Sur les valeurs propres de la matrice laplacienne (ou d'adjacence) pondérée (Vrai.)
-- ❌ **C.** Sur le nombre de cliques (Faux.)
-- ❌ **D.** Sur l'algorithme de Dijkstra (Faux.)
+- ❌ **A.** Sur la distribution des degrés pondérés de chaque nœud (Faux : les degrés ne suffisent pas, on passe par les valeurs propres.)
+- ✅ **B.** Sur les valeurs propres du laplacien pondéré (Vrai : valeurs propres de Lw.)
+- ❌ **C.** Sur la distribution des poids des plus courts chemins (Faux.)
+- ❌ **D.** Sur les vecteurs de centralité de Katz (Faux.)
 
 **Explication.** On pondère le laplacien (Lw) avec une matrice de poids W, puis on calcule ses valeurs propres.
 

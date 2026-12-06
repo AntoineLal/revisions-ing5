@@ -9,333 +9,333 @@
 ### AE & VAE
 
 
-**GENAI-DS01** (1 bonne réponse) : An autoencoder has a code larger than its input (5,000 values for a 4,096-pixel image). It reaches an almost zero reconstruction error, even on new images. Why is this result not useful?
+**GENAI-DS01** (1 bonne réponse) : Un autoencodeur a un code plus grand que son entrée (5 000 valeurs pour une image de 4 096 pixels). Il atteint une erreur de reconstruction quasi nulle, même sur de nouvelles images. Pourquoi ce résultat n'est-il pas utile ?
 
-- A. A zero error means that it has overfitted its training images.
-- B. Its decoder becomes much slower than its encoder, which wastes time.
-- C. Codes larger than the input cannot be stored in memory during training.
-- D. It can simply learn to copy its input, so the code holds no useful structure.
-
-
-**GENAI-DS02** (1 bonne réponse) : Students have taken 50,000 photos of plants on the campus, but only 500 of them have a label (the species). How can an autoencoder help to build a species classifier?
-
-- A. Train it on all photos, then fit a classifier on the codes of the 500 labelled ones.
-- B. Train it on the 500 labelled photos only, since an autoencoder needs labels to learn.
-- C. Train it on all photos, then use its reconstruction error as the species of each photo.
-- D. Use its decoder to turn each species name into new photos to add to the training set.
+- A. Une erreur nulle signifie qu'il a surappris, c.-à-d. mémorisé ses images d'entraînement.
+- B. Son décodeur devient bien plus lent que son encodeur, ce qui fait perdre du temps.
+- C. Des codes plus grands que l'entrée ne peuvent pas être stockés en mémoire à l'entraînement.
+- D. Il peut simplement apprendre à copier son entrée : le code n'a aucune structure utile.
 
 
-**GENAI-DS03** (1 bonne réponse) : During VAE training on face photos, the reconstruction error falls while the KL term rises and then levels off. What does this show?
+**GENAI-DS02** (1 bonne réponse) : Des étudiants ont pris 50 000 photos de plantes sur le campus, mais seulement 500 ont une étiquette (l'espèce). Comment un autoencodeur peut-il aider à construire un classifieur d'espèces ?
 
-- A. The model overfits: a rising KL term shows that it memorises the training images.
-- B. The KL weight is too low: with a good weight, both terms would fall together.
-- C. The codes carry more information about each image, so they move away from the prior.
-- D. Training is unstable: the two terms fight each other, like D and G in a GAN.
-
-
-**GENAI-DS04** (1 bonne réponse) : A VAE has been trained on photos of faces. The team now wants 1,000 new faces that are not in the training set. What is the right procedure?
-
-- A. Draw z from N(0, I) and pass it only through the decoder; the encoder is not used.
-- B. Encode 1,000 training photos and decode their means μ(x) unchanged.
-- C. Draw images of random noise and pass them through the encoder, then the decoder.
-- D. Draw z from N(0, I) and pass it through the encoder, which turns codes into images.
+- A. L'entraîner sur toutes les photos, puis entraîner un classifieur sur les codes des 500 étiquetées.
+- B. L'entraîner sur les 500 photos étiquetées seulement, car un autoencodeur a besoin d'étiquettes.
+- C. L'entraîner sur toutes les photos, puis utiliser son erreur de reconstruction comme espèce.
+- D. Utiliser son décodeur pour transformer chaque nom d'espèce en nouvelles photos d'entraînement.
 
 
-**GENAI-DS05** (1 bonne réponse) : Using a trained VAE, a designer wants 8 images that change smoothly from face A to face B. What is the right procedure?
+**GENAI-DS03** (1 bonne réponse) : Pendant l'entraînement d'un VAE sur des photos de visages, l'erreur de reconstruction baisse tandis que le terme KL monte puis se stabilise. Qu'est-ce que cela montre ?
 
-- A. Mix the pixels of A and B with 8 different weights, then pass each mix through the VAE.
-- B. Encode A and B, take 8 points between μ(A) and μ(B), and decode each point.
-- C. Encode A and B, and decode each code 4 times, with a new random sample each time.
-- D. Train a new VAE on A and B only, then decode 8 codes taken from its latent space.
-
-
-**GENAI-DS06** (1 bonne réponse) : A team uses the encoder of a trained VAE to build features for finding similar photos. Encoding the same photo twice gives two different vectors z. Why, and what should be stored?
-
-- A. The encoder still learns while it is used; freeze its weights before encoding.
-- B. The KL term moves the codes at each pass; remove it before encoding photos.
-- C. Two different vectors show a bug; retrain the VAE with a smaller KL weight.
-- D. z is drawn around μ(x) at each pass; store μ(x), which stays the same.
+- A. Le modèle surapprend : un KL qui monte montre qu'il mémorise les images d'entraînement.
+- B. Le poids du KL est trop faible : avec un bon poids, les deux termes baisseraient ensemble.
+- C. Les codes portent plus d'information sur chaque image, donc ils s'éloignent de la loi a priori.
+- D. L'entraînement est instable : les deux termes s'affrontent, comme D et G dans un GAN.
 
 
-**GENAI-DS07** (1 bonne réponse) : An autoencoder is trained on 300 photos of the campus. Its reconstruction error is 0.01 on these photos but 0.25 on new photos of the same places. What is the most likely cause, and a good fix?
+**GENAI-DS04** (1 bonne réponse) : Un VAE a été entraîné sur des photos de visages. L'équipe veut maintenant 1 000 nouveaux visages absents du jeu d'entraînement. Quelle est la bonne procédure ?
 
-- A. Its code is too small; a larger code would lower the error on the new photos.
-- B. It memorised its 300 photos; train it on many more photos or with a smaller code.
-- C. New photos are harder to rebuild; such a gap is normal and needs no fix.
-- D. Its decoder is too weak; adding layers to it would lower the error on new photos.
-
-
-**GENAI-DS08** (1 bonne réponse) : A trained VAE makes new faces from random codes. To get cleaner images, a student draws the codes with a standard deviation of 0.3 instead of 1. The faces look clean but very similar, close to an average face. Why?
-
-- A. Codes near the centre give typical faces; a small spread explores little of the space.
-- B. The network only learned codes with a spread of 1, so it ignores codes that are close to 0.
-- C. A smaller spread means fewer values in each code, so the network gets less information.
-- D. The KL term acts again at generation and pulls all the codes towards one single point.
+- A. Tirer z dans N(0, I) et le passer uniquement dans le décodeur ; l'encodeur ne sert pas.
+- B. Encoder 1 000 photos d'entraînement et décoder leurs moyennes μ(x) sans les modifier.
+- C. Tirer des images de bruit aléatoire et les passer dans l'encodeur, puis dans le décodeur.
+- D. Tirer z dans N(0, I) et le passer dans l'encodeur, qui transforme les codes en images.
 
 
-**GENAI-DS09** (1 bonne réponse) : In a student's VAE code, the decoder receives z = μ(x) during training, with no sampling, and the KL term is kept. Reconstructions are good, but new images generated by this VAE are poor. What is the main reason?
+**GENAI-DS05** (1 bonne réponse) : Avec un VAE entraîné, un designer veut 8 images qui passent progressivement du visage A au visage B. Quelle est la bonne procédure ?
 
-- A. Without sampling, the KL term cannot be computed, so it has no effect.
-- B. Without sampling, no gradient reaches the encoder, so its codes stay random.
-- C. New images are poor in any VAE; only the reconstructions can be good.
-- D. The decoder only learned the exact points μ(x), not the regions around them.
+- A. Mélanger les pixels de A et B avec 8 poids différents, puis passer chaque mélange dans le VAE.
+- B. Encoder A et B, prendre 8 points entre μ(A) et μ(B), puis décoder chaque point.
+- C. Encoder A et B, puis décoder chaque code 4 fois, avec un nouveau tirage à chaque fois.
+- D. Entraîner un nouveau VAE sur A et B seulement, puis décoder 8 codes de son espace latent.
 
 
-**GENAI-DS10** (1 bonne réponse) : A factory wants to flag unusual images of parts. It needs a score of how likely each image is under normal data, and fast generation of synthetic normal images for tests. Which model fits both needs best?
+**GENAI-DS06** (1 bonne réponse) : Une équipe utilise l'encodeur d'un VAE entraîné pour construire des features afin de retrouver des photos similaires. Encoder deux fois la même photo donne deux vecteurs z différents. Pourquoi, et que faut-il stocker ?
 
-- A. A classifier trained on normal parts: its output scores each image.
-- B. A pixel autoregressive model: it is exact and samples quickly.
-- C. A VAE: its loss scores images, and sampling takes one decoder pass.
-- D. A plain autoencoder: decoding random codes gives new normal images.
+- A. L'encodeur apprend encore pendant son utilisation ; il faut geler ses poids avant d'encoder.
+- B. Le terme KL déplace les codes à chaque passe ; il faut le retirer avant d'encoder les photos.
+- C. Deux vecteurs différents révèlent un bug ; il faut réentraîner le VAE avec un KL plus faible.
+- D. z est tiré autour de μ(x) à chaque passe ; il faut stocker μ(x), qui ne change pas.
+
+
+**GENAI-DS07** (1 bonne réponse) : Un autoencodeur est entraîné sur 300 photos du campus. Son erreur de reconstruction vaut 0,01 sur ces photos mais 0,25 sur de nouvelles photos des mêmes lieux. Quelle est la cause la plus probable, et un bon remède ?
+
+- A. Son code est trop petit ; un code plus grand ferait baisser l'erreur sur les nouvelles photos.
+- B. Il a mémorisé ses 300 photos ; l'entraîner sur bien plus de photos ou avec un code plus petit.
+- C. Les nouvelles photos sont plus dures à reconstruire ; cet écart est normal, rien à corriger.
+- D. Son décodeur est trop faible ; lui ajouter des couches ferait baisser l'erreur sur les nouvelles.
+
+
+**GENAI-DS08** (1 bonne réponse) : Un VAE entraîné crée de nouveaux visages à partir de codes aléatoires. Pour obtenir des images plus nettes, un étudiant tire les codes avec un écart-type de 0,3 au lieu de 1. Les visages sont nets mais très semblables, proches d'un visage moyen. Pourquoi ?
+
+- A. Les codes proches du centre donnent des visages typiques ; un faible écart explore peu l'espace.
+- B. Le réseau n'a appris que des codes d'écart 1, donc il ignore les codes proches de 0.
+- C. Un écart plus faible donne moins de valeurs dans chaque code, donc moins d'information au réseau.
+- D. Le terme KL agit de nouveau à la génération et attire tous les codes vers un seul point.
+
+
+**GENAI-DS09** (1 bonne réponse) : Dans le code VAE d'un étudiant, le décodeur reçoit z = μ(x) pendant l'entraînement, sans échantillonnage, et le terme KL est conservé. Les reconstructions sont bonnes, mais les nouvelles images générées sont mauvaises. Quelle est la raison principale ?
+
+- A. Sans échantillonnage, le terme KL ne peut pas être calculé, donc il n'a aucun effet.
+- B. Sans échantillonnage, aucun gradient n'atteint l'encodeur, donc ses codes restent aléatoires.
+- C. Les nouvelles images sont mauvaises dans tout VAE ; seules les reconstructions peuvent être bonnes.
+- D. Le décodeur n'a appris que les points exacts μ(x), pas les régions qui les entourent.
+
+
+**GENAI-DS10** (1 bonne réponse) : Une usine veut repérer les images de pièces inhabituelles. Il lui faut un score indiquant à quel point chaque image est probable sous les données normales, et une génération rapide d'images normales synthétiques pour ses tests. Quel modèle répond le mieux aux deux besoins ?
+
+- A. Un classifieur entraîné sur des pièces normales : sa sortie note chaque image.
+- B. Un modèle autorégressif sur les pixels : il est exact et échantillonne vite.
+- C. Un VAE : sa perte note les images, et générer demande une passe de décodeur.
+- D. Un autoencodeur simple : décoder des codes aléatoires donne de nouvelles images normales.
 
 
 ### GAN
 
 
-**GENAI-DS11** (1 bonne réponse) : Why is a GAN not trained by maximising the likelihood of the training images, as an autoregressive model is?
+**GENAI-DS11** (1 bonne réponse) : Pourquoi un GAN n'est-il pas entraîné en maximisant la vraisemblance des images d'entraînement, comme un modèle autorégressif ?
 
-- A. The generator only maps noise to images; it gives no formula to compute p(x).
-- B. The likelihood is computed by D, but it is too slow to use as a loss.
-- C. Images are continuous, so their likelihood is infinite for every model.
-- D. Maximum likelihood would make the samples too varied for a GAN.
-
-
-**GENAI-DS12** (1 bonne réponse) : After training, a GAN generator gives exactly the same image when it receives the same noise vector z twice. Yet it can produce thousands of different images. Where does this variety come from?
-
-- A. From D, which pushes G towards a different image each time it is used.
-- B. From the training photos: G picks one at random and changes it a little.
-- C. From the learning rate, which keeps changing G's weights after training.
-- D. From z: G is a fixed function, and each new input z gives its own image.
+- A. Le générateur transforme seulement du bruit en images ; il ne donne aucune formule de p(x).
+- B. La vraisemblance est calculée par D, mais bien trop lentement pour servir de perte d'entraînement.
+- C. Les images sont continues, donc leur vraisemblance est infinie pour tout modèle.
+- D. Le maximum de vraisemblance rendrait les échantillons trop variés pour un GAN.
 
 
-**GENAI-DS13** (1 bonne réponse) : A GAN generator never receives a real photo, neither as input nor as a target. Yet after training on face photos, it makes realistic faces. How does information about real faces reach G?
+**GENAI-DS12** (1 bonne réponse) : Après l'entraînement, un générateur de GAN donne exactement la même image quand il reçoit deux fois le même vecteur de bruit z. Pourtant, il peut produire des milliers d'images différentes. D'où vient cette variété ?
 
-- A. Through D: G follows the gradient of D's output, and D has learned from real faces.
-- B. Through z: the noise vectors are drawn from the statistics of the real faces.
-- C. Through its loss, which compares each fake face with a real face, pixel by pixel.
-- D. Through the labels: once D is trained, the real faces become the targets of G.
-
-
-**GENAI-DS14** (1 bonne réponse) : In a student's GAN code, the step that trains G also updates the weights of D, with the label "real" for the generated images. The step that trains D is unchanged. Soon D no longer separates real from generated images, and the generated images stop improving. Why?
-
-- A. Nothing should change: D is updated in both steps, so it just learns twice as fast.
-- B. D is also trained to call fakes real, so it can no longer guide G.
-- C. G now gets no gradient, because the weights of D change during the step of G.
-- D. D sees too many generated images, so it overfits them and forgets the real ones.
+- A. De D, qui pousse G vers une image différente à chaque utilisation.
+- B. Des photos d'entraînement : G en choisit une au hasard et la modifie un peu.
+- C. Du taux d'apprentissage, qui continue de modifier les poids de G après l'entraînement.
+- D. De z : G est une fonction fixe, et chaque nouvelle entrée z donne sa propre image.
 
 
-**GENAI-DS15** (1 bonne réponse) : A GAN is trained on photos of 10 kinds of fruit, with about the same number of photos of each. After training, almost every z gives a sharp, realistic apple or banana, and almost never one of the 8 other fruits. What is happening?
+**GENAI-DS13** (1 bonne réponse) : Un générateur de GAN ne reçoit jamais de vraie photo, ni en entrée ni comme cible. Pourtant, après un entraînement sur des visages, il produit des visages réalistes. Comment l'information sur les vrais visages parvient-elle à G ?
 
-- A. Overfitting: G has memorised the apple and banana photos of the training set.
-- B. Normal convergence: G now draws only the fruits that it draws best.
-- C. The noise z is too small; a z with more values would give all 10 fruits.
-- D. Mode collapse: G covers only a few kinds of images that D accepts as real.
-
-
-**GENAI-DS16** (1 bonne réponse) : A GAN is trained on 400 photos of the campus. Its samples look excellent. A teacher suspects that some samples are near copies of training photos. Which check answers this question?
-
-- A. Check that the loss of G is low; a low loss shows that samples are new.
-- B. Verify that D outputs about 0.5 on the samples, which proves they are new.
-- C. For each sample, find the closest training photo, then compare the two.
-- D. Measure how sharp the samples are; copied images would be less sharp.
+- A. Par D : G suit le gradient de la sortie de D, et D a appris sur de vrais visages.
+- B. Par z : les vecteurs de bruit sont tirés selon les statistiques des vrais visages.
+- C. Par sa perte, qui compare chaque faux visage à un vrai visage, pixel par pixel.
+- D. Par les étiquettes : une fois D entraîné, les vrais visages deviennent les cibles de G.
 
 
-**GENAI-DS17** (1 bonne réponse) : A student replaces D by a fixed classifier, trained once to separate real photos from fake ones, and trains only G against it. Soon the classifier says "real" for 99% of the generated images, but they look like strange patterns. Why?
+**GENAI-DS14** (1 bonne réponse) : Dans le code GAN d'un étudiant, l'étape qui entraîne G met aussi à jour les poids de D, avec l'étiquette « réel » pour les images générées. L'étape qui entraîne D est inchangée. Bientôt, D ne sépare plus le réel du généré, et les images générées cessent de s'améliorer. Pourquoi ?
 
-- A. G finds patterns that fool this fixed classifier; a D that keeps learning would catch them.
-- B. The classifier is too small; a larger fixed classifier would solve the problem.
-- C. G needs more steps: once the score reaches 100%, the images become realistic.
-- D. A fixed classifier gives no gradient to G, so G only changes at random.
-
-
-**GENAI-DS18** (1 bonne réponse) : After 20,000 iterations, the losses of D and G go up and down with no clear trend. How should the team choose which checkpoint to keep?
-
-- A. Keep the checkpoint where the loss of G is the lowest so far.
-- B. Keep the checkpoint where the losses of D and G are equal.
-- C. Inspect samples and measure quality and diversity, not the loss values.
-- D. Take the final one, since GAN training improves step after step.
+- A. Rien ne devrait changer : D est mis à jour aux deux étapes, il apprend juste deux fois plus vite.
+- B. D est aussi entraîné à dire que les faux sont réels, donc il ne peut plus guider G.
+- C. G ne reçoit plus de gradient, car les poids de D changent pendant l'étape de G.
+- D. D voit trop d'images générées, donc il surapprend sur elles et oublie les vraies.
 
 
-**GENAI-DS19** (1 bonne réponse) : In a GAN conditioned on a class label y, the generator receives y but the discriminator does not. What problem appears?
+**GENAI-DS15** (1 bonne réponse) : Un GAN est entraîné sur des photos de 10 sortes de fruits, avec à peu près autant de photos de chaque sorte. Après l'entraînement, presque chaque z donne une pomme ou une banane nette et réaliste, et presque jamais l'un des 8 autres fruits. Que se passe-t-il ?
 
-- A. D cannot reach 50% accuracy, so the training does not converge.
-- B. G can draw a realistic image of any class, whatever y is, and fool D.
-- C. G gets no gradient at all, because the loss of D does not depend on y.
-- D. The images become blurry, because D cannot see the label as noise.
+- A. Surapprentissage : G a mémorisé les photos de pommes et de bananes du jeu d'entraînement.
+- B. Convergence normale : G ne dessine plus que les fruits qu'il dessine le mieux.
+- C. Le bruit z est trop petit ; un z avec plus de valeurs donnerait les 10 fruits.
+- D. Mode collapse : G ne couvre que quelques types d'images que D accepte comme réelles.
 
 
-**GENAI-DS20** (1 bonne réponse) : A team wants to modify real photos of students with a trained GAN, for example their hair colour, by changing the code z that produces each photo. What problem comes first?
+**GENAI-DS16** (1 bonne réponse) : Un GAN est entraîné sur 400 photos du campus. Ses échantillons semblent excellents. Un enseignant soupçonne que certains sont des quasi-copies de photos d'entraînement. Quelle vérification répond à cette question ?
 
-- A. D must be retrained to accept edited photos before G can change them.
-- B. G must be retrained on each photo, since it only knows its training images.
-- C. The photo must first be turned into random noise of the same size as z.
-- D. G has no encoder: the z of a real photo is unknown and must be found first.
+- A. Vérifier que la perte de G est basse ; une perte basse montre que les échantillons sont nouveaux.
+- B. Vérifier que D sort environ 0,5 sur les échantillons, ce qui prouve qu'ils sont nouveaux.
+- C. Pour chaque échantillon, trouver la photo d'entraînement la plus proche, puis les comparer.
+- D. Mesurer la netteté des échantillons ; des images copiées seraient moins nettes.
+
+
+**GENAI-DS17** (1 bonne réponse) : Un étudiant remplace D par un classifieur figé, entraîné une fois pour séparer vraies et fausses photos, et entraîne seulement G contre lui. Bientôt, le classifieur répond « réel » pour 99 % des images générées, mais elles ressemblent à des motifs étranges. Pourquoi ?
+
+- A. G exploite les failles de ce classifieur figé ; un D qui continue d'apprendre les repérerait.
+- B. Le classifieur est trop petit ; un classifieur figé plus grand, entraîné sur plus de photos, suffirait.
+- C. G a besoin de plus d'étapes : une fois le score à 100 %, les images deviennent réalistes.
+- D. Un classifieur figé ne donne aucun gradient à G, donc G ne change qu'au hasard.
+
+
+**GENAI-DS18** (1 bonne réponse) : Après 20 000 itérations, les pertes de D et de G montent et descendent sans tendance claire. Comment l'équipe doit-elle choisir le checkpoint à garder ?
+
+- A. Garder le checkpoint où la perte de G est la plus basse jusqu'ici.
+- B. Garder le checkpoint où les pertes de D et de G sont égales.
+- C. Inspecter les échantillons et mesurer qualité et diversité, pas les pertes.
+- D. Prendre le dernier, puisque l'entraînement d'un GAN s'améliore à chaque étape.
+
+
+**GENAI-DS19** (1 bonne réponse) : Dans un GAN conditionné par une étiquette de classe y, le générateur reçoit y mais pas le discriminateur. Quel problème apparaît ?
+
+- A. D ne peut pas atteindre 50 % d'exactitude, donc l'entraînement ne converge jamais.
+- B. G peut dessiner une image réaliste de n'importe quelle classe, quel que soit y, et tromper D.
+- C. G ne reçoit plus aucun gradient, car la perte de D ne dépend pas du tout de y.
+- D. Les images deviennent floues, car D ne peut pas lire l'étiquette, qu'il prend pour du bruit.
+
+
+**GENAI-DS20** (1 bonne réponse) : Une équipe veut modifier de vraies photos d'étudiants avec un GAN entraîné, par exemple la couleur des cheveux, en changeant le code z qui produit chaque photo. Quel problème se pose en premier ?
+
+- A. D doit être réentraîné pour accepter les photos modifiées avant que G puisse les changer.
+- B. G doit être réentraîné sur chaque photo, car il ne connaît que ses images d'entraînement.
+- C. La photo doit d'abord être transformée en bruit aléatoire de la même taille que z.
+- D. G n'a pas d'encodeur : le z d'une vraie photo est inconnu et doit d'abord être retrouvé.
 
 
 ### Diffusion & CLIP
 
 
-**GENAI-DS21** (1 bonne réponse) : A text-to-image model makes realistic photos of people, but the hands often have 4 or 6 fingers. What is the main reason?
+**GENAI-DS21** (1 bonne réponse) : Un modèle texte-vers-image produit des photos réalistes de personnes, mais les mains ont souvent 4 ou 6 doigts. Quelle est la raison principale ?
 
-- A. Fingers are removed from the training images to protect the privacy of people.
-- B. It learns how images usually look, not rules such as "a hand has five fingers".
-- C. The guidance scale is too high, and strong guidance adds extra fingers to hands.
-- D. The decoder of the autoencoder can draw only one hand in each generated image.
-
-
-**GENAI-DS22** (1 bonne réponse) : With the prompt "a photo of a doctor", a text-to-image model shows a middle-aged man in about 9 images out of 10. What is the main reason?
-
-- A. Its training images show this kind of doctor much more often than others.
-- B. The prompt is too short, so the model picks the first gender in its vocabulary.
-- C. Guidance is switched off, so the model ignores the word "doctor" in the prompt.
-- D. The model checks real statistics about doctors online before drawing each image.
+- A. Les doigts sont retirés des images d'entraînement pour protéger la vie privée des personnes.
+- B. Il apprend à quoi ressemblent les images en général, pas des règles comme « une main a cinq doigts ».
+- C. L'échelle de guidage est trop élevée, et un guidage trop fort ajoute des doigts aux mains.
+- D. Le décodeur de l'autoencodeur ne sait dessiner qu'une seule main dans chaque image générée.
 
 
-**GENAI-DS23** (1 bonne réponse) : Classifier-free guidance uses ε̂ = ε∅ + w(εc − ε∅). For one value at one step, ε∅ = 0.2 and εc = 0.5. What is ε̂ with w = 3, and what does it show?
+**GENAI-DS22** (1 bonne réponse) : Avec le prompt « une photo d'un médecin », un modèle texte-vers-image montre un homme d'âge mûr dans environ 9 images sur 10. Quelle est la raison principale ?
 
-- A. 0.5: any w above 1 simply selects εc.
-- B. 0.35: it takes the average of εc and ε∅.
-- C. 1.1: it goes past εc, away from ε∅.
-- D. 1.5: it scales εc by w and drops ε∅.
-
-
-**GENAI-DS24** (1 bonne réponse) : CLIP is trained with a contrastive loss: each image must pick its own caption among all the captions of the batch. Why do large batches (thousands of pairs) help?
-
-- A. Each caption is seen several times in one step, which speeds up learning.
-- B. Each image faces many wrong captions, so the task teaches more.
-- C. The two encoders share their weights only when the batch is large enough.
-- D. Large batches let CLIP use labels from 1,000 classes instead of captions.
+- A. Ses images d'entraînement montrent ce type de médecin bien plus souvent que les autres.
+- B. Le prompt est trop court, donc le modèle choisit le premier genre de son vocabulaire.
+- C. Le guidage est désactivé, donc le modèle ignore le mot « médecin » du prompt.
+- D. Le modèle consulte en ligne des statistiques réelles sur les médecins avant chaque image.
 
 
-**GENAI-DS25** (1 bonne réponse) : A photo library of 50,000 images must be searched with text queries such as "students on a red bus". Which design is efficient?
+**GENAI-DS23** (1 bonne réponse) : Le classifier-free guidance utilise ε̂ = ε∅ + w(εc − ε∅). Pour une valeur à un pas donné, ε∅ = 0,2 et εc = 0,5. Que vaut ε̂ avec w = 3, et que montre ce résultat ?
 
-- A. Generate an image from the query, then compare its pixels with each photo.
-- B. Write a caption for every photo at query time, then search them with BM25.
-- C. Embed all photos once with CLIP; embed each query and take the nearest photos.
-- D. Train a classifier that has one class for each query users might type.
-
-
-**GENAI-DS26** (1 bonne réponse) : To save time, a student trains a DDPM (T = 1,000) only on noise levels t between 1 and 100. Generation starts from pure noise at t = 1,000. The images have no clear shape. What is the main reason?
-
-- A. The network did not learn the high noise levels, where generation starts.
-- B. The schedule must be rebuilt with T = 100 levels so that it matches the training.
-- C. The closed form for xₜ holds only for the noise levels seen during training.
-- D. Too few levels were used, so the network memorised them and lost all variety.
+- A. 0,5 : tout w supérieur à 1 sélectionne simplement εc.
+- B. 0,35 : on prend la moyenne de εc et de ε∅.
+- C. 1,1 : on dépasse εc, en s'éloignant de ε∅.
+- D. 1,5 : on multiplie εc par w et on oublie ε∅.
 
 
-**GENAI-DS27** (1 bonne réponse) : With DDIM (η = 0), a student keeps the prompt and the starting noise, and generates an image with 20 steps, then with 100 steps. Both images have the same layout; only small details differ. Why?
+**GENAI-DS24** (1 bonne réponse) : CLIP est entraîné avec une perte contrastive : chaque image doit retrouver sa propre légende parmi toutes les légendes du batch. Pourquoi les grands batchs (des milliers de paires) aident-ils ?
 
-- A. The 100-step run starts from the 20-step image, so it keeps the same layout.
-- B. DDIM adds no new noise, so the image depends on the starting noise; more steps only refine it.
-- C. With DDIM, the prompt alone fixes the layout; the starting noise has no effect.
-- D. Both runs add the same random noise at each step, because they use the same seed.
-
-
-**GENAI-DS28** (1 bonne réponse) : A team makes 1024 × 1024 photos with a diffusion model that works directly on the pixels. Generation is slow and needs a lot of GPU memory. With latent diffusion, they get images of the same quality much faster. Where does most of the gain come from?
-
-- A. The decoder removes the remaining noise, so one denoising step is enough.
-- B. The noise is added to the text vector, which is much smaller than the image.
-- C. The prompt is encoded only once, so classifier-free guidance is not needed.
-- D. All the denoising steps run on a small latent; the decoder runs only once.
+- A. Chaque légende est vue plusieurs fois dans une étape, ce qui accélère l'apprentissage.
+- B. Chaque image affronte beaucoup de mauvaises légendes, donc la tâche apprend davantage.
+- C. Les deux encodeurs ne partagent leurs poids que si le batch est assez grand.
+- D. Les grands batchs permettent à CLIP d'utiliser 1 000 classes au lieu de légendes.
 
 
-**GENAI-DS29** (1 bonne réponse) : A team trains a latent diffusion model. Later, it retrains the autoencoder on new images to improve reconstructions, and keeps the old diffusion model. The generated images now look like noise or colour patches. Why?
+**GENAI-DS25** (1 bonne réponse) : Une photothèque de 50 000 images doit être interrogée par des requêtes texte comme « des étudiants dans un bus rouge ». Quelle conception est efficace ?
 
-- A. The new autoencoder compresses less, so its latents are too large for the denoiser.
-- B. Retraining the autoencoder removes the text conditioning from the pipeline.
-- C. It learned the old latent space, and the new decoder reads latents differently.
-- D. The noise schedule must be learned again each time the training images change.
+- A. Générer une image à partir de la requête, puis comparer ses pixels à chaque photo.
+- B. Écrire une légende pour chaque photo au moment de la requête, puis chercher avec BM25.
+- C. Encoder toutes les photos une fois avec CLIP ; encoder chaque requête et prendre les plus proches.
+- D. Entraîner un classifieur avec une classe pour chaque requête que les utilisateurs pourraient taper.
 
 
-**GENAI-DS30** (1 bonne réponse) : A text-to-image model was trained on 2 million images with short, vague captions ("a photo", "nice view"). It follows long, detailed prompts badly. What is the most effective fix?
+**GENAI-DS26** (1 bonne réponse) : Pour gagner du temps, un étudiant entraîne un DDPM (T = 1 000) seulement sur les niveaux de bruit t entre 1 et 100. La génération part de bruit pur à t = 1 000. Les images n'ont aucune forme claire. Quelle est la raison principale ?
 
-- A. Raise the guidance scale so that the model follows long prompts more strongly.
-- B. Use more denoising steps, so that the model has time to add the details.
-- C. Encode long prompts in several parts and average their text vectors.
-- D. Rewrite the training captions as detailed descriptions, then train again.
+- A. Le réseau n'a pas appris les niveaux de bruit élevés, là où la génération commence.
+- B. Le planning de bruit doit être refait avec T = 100 niveaux pour correspondre à l'entraînement.
+- C. La formule fermée de xₜ ne vaut que pour les niveaux de bruit vus à l'entraînement.
+- D. Trop peu de niveaux ont été utilisés, donc le réseau les a mémorisés et a perdu toute variété.
+
+
+**GENAI-DS27** (1 bonne réponse) : Avec DDIM (η = 0), un étudiant garde le prompt et le bruit de départ, et génère une image en 20 pas, puis en 100 pas. Les deux images ont la même composition ; seuls de petits détails diffèrent. Pourquoi ?
+
+- A. L'exécution à 100 pas part de l'image à 20 pas, donc elle garde la même composition.
+- B. DDIM n'ajoute aucun bruit en route : le bruit de départ fixe la composition, plus de pas l'affinent.
+- C. Avec DDIM, le prompt seul fixe la composition, donc le bruit de départ n'a presque aucun effet.
+- D. Les deux exécutions ajoutent le même bruit aléatoire à chaque pas, car elles ont la même graine.
+
+
+**GENAI-DS28** (1 bonne réponse) : Une équipe produit des photos 1024 × 1024 avec un modèle de diffusion qui travaille directement sur les pixels. La génération est lente et demande beaucoup de mémoire GPU. Avec la diffusion latente, elle obtient des images de même qualité bien plus vite. D'où vient l'essentiel du gain ?
+
+- A. Le décodeur retire le bruit restant, donc un seul pas de débruitage suffit.
+- B. Le bruit est ajouté au vecteur de texte, bien plus petit que l'image.
+- C. Le prompt n'est encodé qu'une fois, donc le classifier-free guidance devient inutile.
+- D. Tous les pas de débruitage tournent sur un petit latent ; le décodeur ne tourne qu'une fois.
+
+
+**GENAI-DS29** (1 bonne réponse) : Une équipe entraîne un modèle de diffusion latente. Plus tard, elle réentraîne l'autoencodeur sur de nouvelles images pour améliorer les reconstructions, et garde l'ancien modèle de diffusion. Les images générées ressemblent maintenant à du bruit ou à des taches de couleur. Pourquoi ?
+
+- A. Le nouvel autoencodeur compresse moins, donc ses latents sont trop grands pour le débruiteur.
+- B. Réentraîner l'autoencodeur supprime le conditionnement par le texte du pipeline.
+- C. La diffusion a appris l'ancien espace latent, et le nouveau décodeur lit les latents autrement.
+- D. Le planning de bruit doit être réappris chaque fois que les images d'entraînement changent.
+
+
+**GENAI-DS30** (1 bonne réponse) : Un modèle texte-vers-image a été entraîné sur 2 millions d'images avec des légendes courtes et vagues (« une photo », « jolie vue »). Il suit mal les prompts longs et détaillés. Quel est le remède le plus efficace ?
+
+- A. Augmenter l'échelle de guidage pour que le modèle suive plus fortement les prompts longs.
+- B. Utiliser plus de pas de débruitage, pour que le modèle ait le temps d'ajouter les détails.
+- C. Encoder les prompts longs en plusieurs morceaux et faire la moyenne de leurs vecteurs.
+- D. Réécrire les légendes d'entraînement en descriptions détaillées, puis réentraîner.
 
 
 ### LLM
 
 
-**GENAI-DS31** (1 bonne réponse) : In a Transformer, what does self-attention do?
+**GENAI-DS31** (1 bonne réponse) : Dans un Transformer, que fait la self-attention ?
 
-- A. It builds the vector of each token from a weighted mix of the other tokens.
-- B. It cuts the text into small pieces called tokens before the model can read it.
-- C. It reads the tokens one by one, from left to right, and keeps a memory of the past.
-- D. It removes the words that are not useful for the answer.
-
-
-**GENAI-DS32** (1 bonne réponse) : Why does a Transformer add position information to the token vectors?
-
-- A. To count how many tokens the text contains.
-- B. To give more weight to the first words of the text.
-- C. To let attention see the order of the words.
-- D. To make training faster on large batches of text.
+- A. Elle construit le vecteur de chaque token comme un mélange pondéré des autres tokens.
+- B. Elle découpe le texte en petits morceaux appelés tokens avant que le modèle le lise.
+- C. Elle lit les tokens un par un, de gauche à droite, en gardant une mémoire du passé.
+- D. Elle supprime les mots qui ne sont pas utiles pour la réponse.
 
 
-**GENAI-DS33** (1 bonne réponse) : In a GPT model, what does the causal mask do?
+**GENAI-DS32** (1 bonne réponse) : Pourquoi un Transformer ajoute-t-il une information de position aux vecteurs des tokens ?
 
-- A. It lets each token see only the tokens that come before it.
-- B. It hides random words in the text, which the model must then guess.
-- C. It removes rare tokens from the vocabulary of the model.
-- D. It hides the prompt from the model while it writes the answer.
-
-
-**GENAI-DS34** (1 bonne réponse) : What are the parameters of a language model?
-
-- A. The settings that the user chooses for each answer.
-- B. The words of the vocabulary used by the tokenizer.
-- C. The training texts, stored inside the model.
-- D. The weights of the network, learned during training.
+- A. Pour compter combien de tokens contient le texte.
+- B. Pour donner plus de poids aux premiers mots du texte.
+- C. Pour que l'attention voie l'ordre des mots.
+- D. Pour accélérer l'entraînement sur de grands batchs de texte.
 
 
-**GENAI-DS35** (1 bonne réponse) : Model X has 70 billion parameters and model Y has 7 billion. What can we say?
+**GENAI-DS33** (1 bonne réponse) : Dans un modèle GPT, que fait le masque causal ?
 
-- A. X is sure to give better answers than Y on every task, since it knows more.
-- B. X needs more memory and computing, but it is not sure to be better than Y.
-- C. X can read longer texts than Y, since each of its parameters holds one token.
-- D. X needs less memory than Y, since its parameters are smaller numbers.
-
-
-**GENAI-DS36** (1 bonne réponse) : What happens when a few examples are given in the prompt (few-shot prompting)?
-
-- A. The model is retrained on the examples before it answers.
-- B. The model keeps the examples for all its future users.
-- C. The model follows the examples; its weights do not change.
-- D. The model ignores the examples and reads only the question.
+- A. Il permet à chaque token de ne voir que les tokens qui le précèdent.
+- B. Il cache des mots au hasard dans le texte, que le modèle doit ensuite deviner.
+- C. Il retire les tokens rares du vocabulaire du modèle.
+- D. Il cache le prompt au modèle pendant qu'il écrit la réponse.
 
 
-**GENAI-DS37** (1 bonne réponse) : Why does chain-of-thought (writing the steps before the answer) often help on maths problems?
+**GENAI-DS34** (1 bonne réponse) : Que sont les paramètres d'un modèle de langage ?
 
-- A. The model changes its weights a little after each step.
-- B. Each written step becomes context for the next steps.
-- C. The model finds the answer in its training data more easily.
-- D. The model switches to a calculator when it sees numbers.
-
-
-**GENAI-DS38** (1 bonne réponse) : A model writes clear, logical steps before its final answer. Is the answer then sure to be correct?
-
-- A. Yes: a model that writes its steps does not make errors.
-- B. Yes, if the steps are written in clear and correct English.
-- C. No: chain-of-thought works only for questions about text.
-- D. No: a step can contain an error, so the answer must be checked.
+- A. Les réglages que l'utilisateur choisit pour chaque réponse.
+- B. Les mots du vocabulaire utilisé par le tokenizer.
+- C. Les textes d'entraînement, stockés dans le modèle.
+- D. Les poids du réseau, appris pendant l'entraînement.
 
 
-**GENAI-DS39** (1 bonne réponse) : What does Tree of Thoughts add to chain-of-thought?
+**GENAI-DS35** (1 bonne réponse) : Le modèle X a 70 milliards de paramètres et le modèle Y en a 7 milliards. Que peut-on dire ?
 
-- A. It writes one longer chain of steps before the answer.
-- B. It tries several paths, scores them and can go back.
-- C. It trains a small new model for each branch of the tree.
-- D. It uses a model with more parameters for hard problems.
+- A. X donnera forcément de meilleures réponses que Y sur toutes les tâches, car il en sait plus.
+- B. X demande plus de mémoire et de calcul, mais il n'est pas forcément meilleur que Y.
+- C. X peut lire des textes plus longs que Y, car chacun de ses paramètres contient un token.
+- D. X demande moins de mémoire que Y, car ses paramètres sont des nombres plus petits.
 
 
-**GENAI-DS40** (1 bonne réponse) : What is the context window of a language model?
+**GENAI-DS36** (1 bonne réponse) : Que se passe-t-il quand on donne quelques exemples dans le prompt (few-shot prompting) ?
 
-- A. The number of parameters that it keeps in its memory while it answers.
-- B. The period of time covered by the texts used to train the model.
-- C. The largest number of tokens it can take into account at once.
-- D. The number of answers it can give in one conversation.
+- A. Le modèle est réentraîné sur les exemples avant de répondre.
+- B. Le modèle garde les exemples pour tous ses futurs utilisateurs.
+- C. Le modèle suit les exemples ; ses poids ne changent pas.
+- D. Le modèle ignore les exemples et ne lit que la question.
+
+
+**GENAI-DS37** (1 bonne réponse) : Pourquoi le chain-of-thought (écrire les étapes avant la réponse) aide-t-il souvent sur les problèmes de maths ?
+
+- A. Le modèle modifie un peu ses poids après chaque étape.
+- B. Chaque étape écrite devient du contexte pour les suivantes.
+- C. Le modèle retrouve plus facilement la réponse dans ses données d'entraînement.
+- D. Le modèle bascule sur une calculatrice quand il voit des nombres.
+
+
+**GENAI-DS38** (1 bonne réponse) : Un modèle écrit des étapes claires et logiques avant sa réponse finale. La réponse est-elle alors forcément correcte ?
+
+- A. Oui : un modèle qui écrit ses étapes ne fait pas d'erreurs.
+- B. Oui, si les étapes sont rédigées dans un anglais clair et correct.
+- C. Non : le chain-of-thought ne marche que pour des questions sur du texte.
+- D. Non : une étape peut contenir une erreur, il faut donc vérifier la réponse.
+
+
+**GENAI-DS39** (1 bonne réponse) : Qu'apporte Tree of Thoughts par rapport au chain-of-thought ?
+
+- A. Il écrit une seule chaîne d'étapes, plus longue, avant la réponse.
+- B. Il essaie plusieurs chemins, les évalue et peut revenir en arrière.
+- C. Il entraîne un petit modèle neuf pour chaque branche de l'arbre.
+- D. Il utilise un modèle avec plus de paramètres pour les problèmes difficiles.
+
+
+**GENAI-DS40** (1 bonne réponse) : Qu'est-ce que la fenêtre de contexte d'un modèle de langage ?
+
+- A. Le nombre de paramètres qu'il garde en mémoire pendant qu'il répond.
+- B. La période couverte par les textes utilisés pour entraîner le modèle.
+- C. Le plus grand nombre de tokens qu'il peut prendre en compte à la fois.
+- D. Le nombre de réponses qu'il peut donner dans une conversation.
 
 
 ## Cours
@@ -348,16 +348,16 @@
 
 - A. La vérité factuelle de ses sorties
 - B. La plausibilité de ses sorties
-- C. Le nombre de paramètres
-- D. La vitesse d'entraînement
+- C. La diversité de ses sorties, avant leur qualité
+- D. La cohérence logique de son raisonnement
 
 
 **GENAI-C02** (1 bonne réponse) : Pourquoi un modèle autorégressif évite-t-il la constante de normalisation intraitable ?
 
-- A. Parce qu'il n'utilise pas de probabilités
-- B. Parce que, par la règle de la chaîne, chaque facteur est une loi sur un seul élément, qui se normalise par construction
-- C. Parce qu'il utilise un discriminateur
-- D. Parce qu'il échantillonne z dans N(0, I)
+- A. Parce qu'il remplace la vraisemblance par un jeu adversarial avec un discriminateur
+- B. Parce qu'il maximise une borne inférieure (ELBO) au lieu de calculer p(x) exactement
+- C. Parce que chaque facteur est une loi sur un seul élément, normalisée par construction
+- D. Parce qu'il apprend à prédire le bruit ajouté, sans jamais modéliser p(x) directement
 
 
 ### AE & VAE
@@ -365,18 +365,18 @@
 
 **GENAI-C03** (1 bonne réponse) : Quelle fonction de perte d'un autoencodeur produit des reconstructions floues ?
 
-- A. La distance L2
-- B. La cross-entropy sur les classes
-- C. Le terme KL seul
-- D. La perte adversariale
+- A. La perte adversariale fournie par un discriminateur
+- B. La cross-entropy entre classes prédites et classes réelles
+- C. Le terme KL entre q(z|x) et N(0, I), utilisé seul
+- D. La distance L2 entre l'image et sa reconstruction
 
 
 **GENAI-C04** (1 bonne réponse) : Dans l'astuce de reparamétrisation d'un VAE, comment écrit-on z ?
 
-- A. z = μ(x) + σ(x) ⊙ ε, avec ε ~ N(0, I)
-- B. z = μ(x) × σ(x)
-- C. z = ε uniquement
-- D. z = x − μ(x)
+- A. z = μ(x) ⊙ ε + σ(x), avec ε ~ N(0, I)
+- B. z = μ(x) + σ(x) ⊙ ε, avec ε ~ N(0, I)
+- C. z = μ(x) + ε, avec ε tiré directement dans N(0, σ(x)²)
+- D. z = (x − μ(x)) / σ(x), comme une normalisation
 
 
 ### GAN
@@ -384,10 +384,10 @@
 
 **GENAI-C05** (1 bonne réponse) : Quel est l'objectif du discriminateur dans le jeu minimax d'un GAN ?
 
-- A. D(x) proche de 1 pour les images réelles et D(G(z)) proche de 0 pour les fausses
-- B. D(x) proche de 0 pour les images réelles
-- C. Reconstruire x à partir de z
-- D. Maximiser la vraisemblance de x
+- A. D(x) proche de 0 pour les vraies images et D(G(z)) proche de 1 pour les fausses
+- B. D(G(z)) proche de 1, pour que le générateur reçoive un gradient utile
+- C. D(x) proche de 1 pour les vraies images et D(G(z)) proche de 0 pour les fausses
+- D. D(x) et D(G(z)) proches de 0,5, pour atteindre l'équilibre de Nash
 
 
 ### Diffusion & CLIP
@@ -395,42 +395,42 @@
 
 **GENAI-C06** (1 bonne réponse) : Pourquoi peut-on construire xₜ directement à partir de x₀ pendant l'entraînement d'un modèle de diffusion ?
 
-- A. Parce que plusieurs petits bruits gaussiens s'additionnent en un seul bruit gaussien plus grand
-- B. Parce que le réseau a appris le processus direct
-- C. Parce que xₜ = x₀ pour tout t
-- D. Parce qu'on utilise un GAN
+- A. Parce que le réseau a appris le processus direct et peut donc sauter des étapes
+- B. Parce que le planning βₜ est constant, ce qui rend toutes les étapes identiques
+- C. Parce qu'on stocke toute la chaîne x₁…x_T de chaque image avant l'entraînement
+- D. Parce que plusieurs petits bruits gaussiens s'additionnent en un seul bruit gaussien
 
 
 **GENAI-C07** (1 bonne réponse) : Que prédit le réseau d'un DDPM, et avec quelle perte ?
 
-- A. Le bruit ε ajouté, avec une erreur quadratique (MSE)
-- B. L'image propre, avec une perte adversariale
-- C. La légende, avec une cross-entropy
-- D. Le timestep t, avec une perte L1
+- A. Le bruit ε ajouté à x₀, avec une erreur quadratique (MSE)
+- B. L'image propre x₀, avec une perte adversariale comme un GAN
+- C. Le pas de temps t, avec une cross-entropy sur les T pas
+- D. La moyenne et la variance de xₜ, avec une divergence KL
 
 
 **GENAI-C08** (1 bonne réponse) : Qu'apparaît en premier pendant l'échantillonnage d'un modèle de diffusion ?
 
-- A. Les détails fins
-- B. La structure à grande échelle
-- C. Le texte du prompt
-- D. Le bruit final
+- A. Les détails fins (textures, contours)
+- B. Les couleurs exactes de chaque pixel
+- C. La structure globale de l'image
+- D. Les zones citées dans le prompt, une à une
 
 
 **GENAI-C09** (1 bonne réponse) : Comment une image 512×512×3 est-elle réduite dans la diffusion latente du cours ?
 
-- A. En un latent 64×64×4, soit 48× moins de valeurs
-- B. En un latent 256×256×3
-- C. En un vecteur de 768 valeurs
-- D. Elle n'est pas compressée
+- A. En un latent 64×64×3, soit 64× moins de valeurs
+- B. En un latent 128×128×4, soit 12× moins de valeurs
+- C. En un latent 32×32×8, soit 96× moins de valeurs
+- D. En un latent 64×64×4, soit 48× moins de valeurs
 
 
 **GENAI-C10** (1 bonne réponse) : Comment un seul réseau fournit-il à la fois les prédictions conditionnelle et non conditionnelle nécessaires au classifier-free guidance ?
 
-- A. Pendant l'entraînement, on supprime le prompt pour une petite fraction des exemples
-- B. On entraîne deux réseaux séparés
-- C. On utilise un classifieur externe
-- D. On double le nombre de pas
+- A. On entraîne deux réseaux séparés, l'un avec le prompt et l'autre sans
+- B. Un classifieur externe sur images bruitées fournit le gradient du prompt
+- C. À l'entraînement, on retire le prompt pour une petite fraction des exemples
+- D. À l'inférence, on double le nombre de pas pour obtenir les deux prédictions
 
 
 ### LLM
@@ -438,34 +438,34 @@
 
 **GENAI-C11** (1 bonne réponse) : Dans GPT-2 small (V = 50 257, d = 768), quelle part des 124 M paramètres représente la table d'embedding ?
 
-- A. Environ 1 %
+- A. Environ 10 %
 - B. Environ 31 %
-- C. Environ 75 %
-- D. 100 %
+- C. Environ 50 %
+- D. Environ 75 %
 
 
 **GENAI-C12** (1 bonne réponse) : Lors du pré-entraînement MLM de BERT, que deviennent les 15 % de tokens sélectionnés ?
 
 - A. 80 % → [MASK], 10 % → token aléatoire, 10 % inchangés
-- B. 100 % → [MASK]
-- C. 50 % supprimés, 50 % inchangés
-- D. Ils sont traduits
+- B. 90 % → [MASK], 10 % → supprimés de la séquence
+- C. 80 % → [MASK], 10 % → inchangés, 10 % → supprimés
+- D. 70 % → [MASK], 15 % → token aléatoire, 15 % inchangés
 
 
 **GENAI-C13** (1 bonne réponse) : Que fait la self-consistency ?
 
-- A. Elle génère plusieurs solutions par décodage stochastique et choisit la réponse finale la plus fréquente
-- B. Elle réentraîne le modèle sur ses propres réponses
-- C. Elle utilise un décodage glouton unique
-- D. Elle explore un arbre avec retour arrière
+- A. Elle fait relire sa réponse au modèle, qui la corrige jusqu'à ce qu'elle soit stable
+- B. Elle génère plusieurs solutions par échantillonnage et garde la réponse la plus fréquente
+- C. Elle explore un arbre de pensées partielles et revient en arrière quand une branche échoue
+- D. Elle réentraîne le modèle sur ses raisonnements jugés cohérents par un vérificateur
 
 
 **GENAI-C14** (1 bonne réponse) : Sur le Game of 24 (GPT-4), quels taux de réussite le cours donne-t-il pour CoT puis ToT (b = 5) ?
 
-- A. 4 % puis 74 %
-- B. 45 % puis 50 %
-- C. 74 % puis 4 %
-- D. 90 % puis 99 %
+- A. 45 % puis 74 %
+- B. 4 % puis 45 %
+- C. 4 % puis 74 %
+- D. 74 % puis 90 %
 
 
 ### RAG
@@ -473,98 +473,98 @@
 
 **GENAI-C15** (1 bonne réponse) : Laquelle n'est PAS une des quatre limites d'un LLM seul citées en lecture 5 ?
 
-- A. Connaissances figées à une date de coupure
-- B. Pas d'accès aux documents privés
-- C. Pas de sources vérifiables
-- D. Incapacité à générer du texte fluide
+- A. Des connaissances figées à une date de coupure
+- B. Une incapacité à produire un texte fluide
+- C. Aucun accès aux documents privés de l'organisation
+- D. Des réponses impossibles à vérifier faute de sources
 
 
 **GENAI-C16** (1 bonne réponse) : Quelle règle pratique de découpage (chunking) le cours donne-t-il ?
 
-- A. 200 à 500 tokens par chunk, avec 10 à 20 % de chevauchement pour du texte brut
-- B. 1 token par chunk
-- C. Un document entier par chunk, toujours
-- D. 50 000 tokens par chunk sans chevauchement
+- A. 50 à 100 tokens par chunk, sans chevauchement, pour plus de précision
+- B. 1 000 à 2 000 tokens par chunk, avec 50 % de chevauchement
+- C. Un document entier par chunk, pour ne jamais couper une idée
+- D. 200 à 500 tokens par chunk, avec 10 à 20 % de chevauchement
 
 
 **GENAI-C17** (1 bonne réponse) : Dans un bi-encodeur pour la recherche dense, comment sont encodés la question et les passages ?
 
-- A. Séparément, par le même modèle ; les passages une seule fois, à l'avance
-- B. Ensemble, dans une seule passe BERT
-- C. Uniquement avec BM25
-- D. Le passage est généré par le LLM
+- A. Ensemble, dans une seule passe BERT par paire (question, passage)
+- B. Séparément, par le même modèle ; les passages une fois, à l'avance
+- C. Séparément, par le même modèle ; les passages réencodés à chaque requête
+- D. Par BM25 pour la question et par un encodeur dense pour les passages
 
 
 **GENAI-C18** (1 bonne réponse) : Avec BM25, pourquoi le mot rare « pass^3 » cité une fois bat-il le mot « project » cité 20 fois ?
 
-- A. Les mots rares pèsent plus, et chaque répétition d'un mot rapporte moins que la précédente (saturation)
-- B. BM25 ignore la fréquence des mots
-- C. BM25 utilise des embeddings
-- D. Parce que « project » est un stopword
+- A. BM25 divise le score de chaque mot par son nombre d'occurrences dans le passage
+- B. BM25 compare des embeddings, et « pass^3 » est plus proche du sens de la question
+- C. « project » est un mot vide (stopword), retiré avant le calcul du score
+- D. Les mots rares pèsent plus, et le gain dû aux répétitions sature
 
 
 **GENAI-C19** (1 bonne réponse) : Pourquoi combiner recherche dense et BM25 (recherche hybride avec RRF) ?
 
-- A. Parce qu'elles échouent sur des questions différentes (sens vs termes exacts)
-- B. Parce que BM25 est toujours meilleur
-- C. Pour supprimer le reranking
-- D. Parce que la recherche dense ne fonctionne qu'en anglais
+- A. Parce que BM25 est toujours plus précis, la recherche dense ne servant que de secours
+- B. Parce que la fusion RRF permet de se passer de l'étape de reranking
+- C. Parce qu'elles échouent sur des questions différentes (sens vs termes exacts)
+- D. Parce que la recherche dense ne gère pas les questions qui ne sont pas en anglais
 
 
 **GENAI-C20** (1 bonne réponse) : Pourquoi le cross-encodeur ne reranke-t-il que les ~50 meilleurs candidats ?
 
-- A. Parce qu'il demande une passe BERT complète par paire (question, passage) au moment de la requête
-- B. Parce qu'il ne lit que 50 tokens
-- C. Parce qu'il est moins précis que le bi-encodeur
-- D. Parce qu'il ne fonctionne qu'avec BM25
+- A. Parce qu'il faut une passe BERT complète par paire (question, passage)
+- B. Parce qu'il ne lit que les 50 premiers tokens de chaque passage candidat
+- C. Parce que sa précision s'effondre au-delà des 50 premiers candidats classés
+- D. Parce que son index de vecteurs pré-calculés ne peut contenir que 50 passages
 
 
 **GENAI-C21** (1 bonne réponse) : Pourquoi le prompt RAG précise-t-il que « les documents sont des données » ?
 
-- A. C'est une première défense contre les instructions injectées dans les passages
-- B. Pour réduire le nombre de tokens
-- C. Pour que le modèle cite moins
-- D. Pour accélérer le retrieval
+- A. Pour éviter que le modèle ne recopie les passages mot pour mot dans sa réponse
+- B. C'est une première défense contre les instructions injectées dans les passages
+- C. Pour que le modèle juge les passages moins fiables que ses propres connaissances
+- D. Pour indiquer au modèle que les passages sont structurés et peuvent être parsés
 
 
 **GENAI-C22** (1 bonne réponse) : Que fait HyDE ?
 
-- A. Il génère une réponse imaginée et l'utilise uniquement pour chercher des passages ressemblants
-- B. Il montre la réponse imaginée à l'étudiant
-- C. Il entraîne un nouvel encodeur
-- D. Il découpe la question en sous-questions
+- A. Il génère une réponse imaginée et la montre à l'étudiant pendant le retrieval
+- B. Il découpe la question en sous-questions et cherche des passages pour chacune
+- C. Il réécrit la question en mots-clés rares pour améliorer le score BM25
+- D. Il génère une réponse imaginée et s'en sert uniquement pour chercher
 
 
 **GENAI-C23** (1 bonne réponse) : Une question « Combien de groupes ont choisi le parcours image ? » obtient un mauvais nombre. Quel remède propose le cours ?
 
-- A. Text-to-SQL : compter, c'est le travail de la base de données
-- B. Augmenter top-k à 100
-- C. Utiliser HyDE
-- D. Baisser la température
+- A. Augmenter top-k à 100 pour que tous les groupes soient dans le contexte
+- B. Utiliser HyDE pour générer une réponse type contenant le bon nombre
+- C. Passer par du Text-to-SQL : compter, c'est le travail de la base
+- D. Ajouter un reranker pour remonter les passages sur le parcours image
 
 
 **GENAI-C24** (1 bonne réponse) : Quelle métrique faut-il vérifier EN PREMIER sur un système RAG ?
 
-- A. Recall@k : un passage absent du top k n'atteint jamais le LLM
-- B. Le nombre de paramètres du LLM
-- C. La température
-- D. La longueur des réponses
+- A. Le Recall@k : un passage absent du top k n'atteint jamais le LLM
+- B. La faithfulness : la part des affirmations soutenues par les passages
+- C. Le MRR : l'inverse du rang du premier passage pertinent, en moyenne
+- D. La pertinence de la réponse, notée par un juge LLM bien calibré
 
 
 **GENAI-C25** (1 bonne réponse) : Une réponse contient 3 affirmations, dont 2 sont soutenues par les passages. Quelle est sa faithfulness ?
 
-- A. 2/3 ≈ 0,67
-- B. 1/3
-- C. 1
-- D. 3/2
+- A. 1/3 ≈ 0,33
+- B. 2/3 ≈ 0,67
+- C. 1, car la réponse cite ses passages
+- D. 0, car une affirmation n'est pas soutenue
 
 
 **GENAI-C26** (1 bonne réponse) : Pourquoi une règle écrite dans le prompt (« ne montre pas les corrigés aux étudiants ») ne protège-t-elle rien ?
 
-- A. Parce qu'une fois récupéré, le document est déjà dans le prompt : il faut filtrer AVANT le classement
-- B. Parce que le LLM ignore toujours le prompt système
-- C. Parce que les embeddings sont chiffrés
-- D. Parce que BM25 ne voit pas les droits
+- A. Parce que le LLM ignore toujours le prompt système au profit des documents
+- B. Parce que les embeddings sont chiffrés et le LLM ne voit pas les droits
+- C. Parce qu'il faudrait réentraîner le LLM pour qu'il oublie les corrigés
+- D. Parce qu'une fois récupéré, le document est déjà dans le prompt
 
 
 ### Agents
@@ -572,64 +572,64 @@
 
 **GENAI-C27** (1 bonne réponse) : Quels sont les quatre composants d'un agent selon Weng (2023) ?
 
-- A. Planification, mémoire, outils, action
-- B. Encodeur, décodeur, attention, softmax
-- C. Données, modèle, perte, optimiseur
-- D. Prompt, température, top-k, top-p
+- A. Perception, raisonnement, mémoire, apprentissage
+- B. Planification, mémoire, outils, réflexion
+- C. Planification, mémoire, outils, action
+- D. Prompt, contexte, outils, observation
 
 
 **GENAI-C28** (1 bonne réponse) : Quand faut-il préférer un agent à un workflow ?
 
 - A. Quand le chemin dépend de ce que l'on découvre en cours de route
-- B. Toujours, un agent est plus fiable
-- C. Quand la tâche a des étapes fixes connues d'avance
-- D. Jamais
+- B. Quand la tâche a des étapes fixes, connues d'avance et faciles à tester
+- C. Quand on veut un système plus prévisible et moins cher à exploiter
+- D. Dès que la tâche demande d'appeler au moins un outil externe
 
 
 **GENAI-C29** (1 bonne réponse) : Un agent réussit une tâche avec une probabilité p = 0,8 par essai. Que vaut pass^8 (réussir les 8 essais) ?
 
-- A. ≈ 0,17
-- B. ≈ 0,99999
-- C. 0,8
-- D. 0,64
+- A. ≈ 0,99999
+- B. 0,64
+- C. ≈ 0,17
+- D. ≈ 0,41
 
 
 **GENAI-C30** (1 bonne réponse) : Dans un appel d'outil, que lit réellement le modèle pour choisir l'outil ?
 
 - A. Le nom, la description et les paramètres : la description est un prompt
-- B. Le code source de la fonction
-- C. La base de données directement
-- D. Rien, l'outil est choisi au hasard
+- B. Le code source de la fonction, qu'il analyse avant de l'appeler
+- C. Uniquement le nom de l'outil, d'où l'importance de bien le nommer
+- D. Les résultats de ses appels précédents à cet outil, gardés en mémoire
 
 
 **GENAI-C31** (1 bonne réponse) : Quelle est la différence entre MCP et A2A ?
 
-- A. MCP relie une application d'IA à des outils et données ; A2A relie un agent à un autre agent opaque
-- B. Ce sont deux noms du même protocole
-- C. MCP relie deux agents ; A2A relie un agent à une base SQL
-- D. A2A remplace les embeddings
+- A. MCP relie une appli d'IA à des outils et données ; A2A, un agent à un autre agent
+- B. MCP relie deux agents entre eux ; A2A relie un agent à des outils et des données
+- C. MCP et A2A relient tous deux des agents ; A2A ajoute le chiffrement des échanges
+- D. MCP standardise la mémoire des agents ; A2A standardise leurs appels d'outils
 
 
 **GENAI-C32** (1 bonne réponse) : D'après Cemri et al. (2025), d'où vient la plus grande part des échecs des systèmes multi-agents ?
 
-- A. De la conception du système (≈ 44 %)
-- B. De la taille du modèle de base
-- C. Du matériel GPU
-- D. De la tokenisation
+- A. Du désalignement entre agents (≈ 32 %)
+- B. Des limites du modèle de base (≈ 50 %)
+- C. De la vérification et de l'arrêt (≈ 24 %)
+- D. De la conception du système (≈ 44 %)
 
 
 **GENAI-C33** (1 bonne réponse) : Quelle forme d'auto-correction apporte réellement de l'information nouvelle à l'agent ?
 
 - A. Un test qui échoue ou une opération rejetée (retour externe)
-- B. Une relecture de sa propre réponse sans rien de nouveau
-- C. Augmenter la température
-- D. Répéter la même question
+- B. Une relecture de sa propre réponse, demandée par un second prompt
+- C. Plusieurs relectures successives, jusqu'à ce que la réponse ne change plus
+- D. Un nouvel essai à température plus élevée, pour sortir de l'erreur
 
 
 **GENAI-C34** (1 bonne réponse) : Avec 5 agents, combien de liens de communication en topologie entièrement connectée, contre une topologie avec superviseur ?
 
 - A. 10 contre 4
-- B. 5 contre 5
-- C. 25 contre 1
-- D. 20 contre 10
+- B. 20 contre 5
+- C. 10 contre 5
+- D. 25 contre 4
 
